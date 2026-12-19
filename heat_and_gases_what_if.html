@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HKDSE / HKCEE Physics: Heat &amp; Gases Concept Explorer &amp; What-If Simulator</title>
+<style>
+  :root {
+    --primary: #1e293b;
+    --secondary: #334155;
+    --accent: #0284c7;
+    --accent-light: #e0f2fe;
+    --kw-red: #dc2626;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #cbd5e1;
+    --success: #16a34a;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", "Microsoft JhengHei", Helvetica, Arial, sans-serif; }
+  body { margin: 0; padding: 0; background: var(--bg); color: var(--primary); line-height: 1.65; }
+  header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    padding: 2rem 1.5rem 1.75rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  }
+  header h1 { margin: 0 0 0.5rem 0; font-size: 1.85rem; }
+  header p { margin: 0; color: #cbd5e1; font-size: 1rem; }
+  .lang-toggle-wrap {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+  }
+  .lang-btn {
+    background: #f59e0b;
+    color: #0f172a;
+    border: 2px solid #fde68a;
+    padding: 0.5rem 1.35rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    transition: transform 0.15s, background 0.2s;
+  }
+  .lang-btn:hover { background: #fbbf24; transform: scale(1.03); }
+  .kw { color: var(--kw-red); font-weight: 700; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 1.5rem; }
+  .nav-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;
+    background: #e2e8f0; padding: 0.5rem; border-radius: 10px;
+  }
+  .tab-btn {
+    flex: 1 1 180px; padding: 0.75rem 1rem; border: none; border-radius: 8px;
+    background: transparent; color: var(--secondary); font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-size: 0.92rem;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.6); }
+  .tab-btn.active { background: var(--card-bg); color: var(--accent); box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+  .topic-panel { display: none; }
+  .topic-panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem; box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .card h2 { margin-top: 0; font-size: 1.25rem; color: #0f172a; border-bottom: 2px solid var(--accent-light); padding-bottom: 0.5rem; }
+  .formula-box {
+    background: #f1f5f9; border-left: 4px solid var(--accent); padding: 0.75rem 1rem;
+    border-radius: 6px; font-family: "Courier New", Courier, monospace; font-weight: 700;
+    margin: 0.8rem 0; font-size: 0.96rem;
+  }
+  ul.concept-list { padding-left: 1.2rem; }
+  ul.concept-list li { margin-bottom: 0.65rem; }
+  .past-ref {
+    display: inline-block; background: #fef2f2; border: 1px solid #fecaca;
+    color: #991b1b; font-size: 0.78rem; padding: 0.1rem 0.45rem; border-radius: 4px;
+    font-weight: 600; margin-left: 0.3rem;
+  }
+  .control-group { margin-bottom: 1rem; }
+  .control-group label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+  .control-group input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .control-group select {
+    width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid var(--border);
+    font-size: 0.92rem; background: white;
+  }
+  .sim-output {
+    background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px;
+    padding: 1rem; margin-top: 1rem;
+  }
+  .sim-output .metric { font-size: 1.05rem; font-weight: 700; color: #0369a1; margin-bottom: 0.4rem; }
+  .whatif-box {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 0.95rem 1rem; margin-top: 1rem; font-size: 0.93rem;
+    display: flex; gap: 1rem; align-items: center; justify-content: space-between;
+  }
+  .whatif-text { flex: 1 1 auto; }
+  .whatif-svg-wrap {
+    flex: 0 0 190px; background: #ffffff; border: 1px solid #fcd34d;
+    border-radius: 8px; padding: 0.35rem; display: flex; align-items: center; justify-content: center;
+  }
+  .whatif-svg-wrap svg { width: 100%; height: auto; display: block; }
+  @media (max-width: 640px) {
+    .whatif-box, .drill-flex, .wi-q-card { flex-direction: column; }
+    .whatif-svg-wrap, .drill-svg-wrap, .wi-q-svg { width: 100%; flex: none; max-width: 280px; }
+  }
+  .whatif-title { font-weight: 700; color: #b45309; margin-bottom: 0.3rem; display: block; }
+  canvas { width: 100%; max-height: 210px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; margin-top: 0.75rem; }
+
+  /* 3 Dedicated What-If Questions per Topic */
+  .topic-whatifs-section {
+    margin-top: 1.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.35rem 1.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .topic-whatifs-section h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.15rem;
+    color: #0f172a;
+    border-bottom: 2px solid #fde68a;
+    padding-bottom: 0.45rem;
+  }
+  .wi-q-list { display: flex; flex-direction: column; gap: 1rem; }
+  .wi-q-card {
+    display: flex;
+    gap: 1.15rem;
+    align-items: center;
+    justify-content: space-between;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+  .wi-q-body { flex: 1 1 auto; }
+  .wi-q-prompt { font-weight: 600; font-size: 0.96rem; color: #1e293b; margin: 0 0 0.6rem 0; }
+  .wi-q-svg {
+    flex: 0 0 230px;
+    background: #ffffff;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    padding: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wi-q-svg svg { width: 100%; height: auto; display: block; }
+  .btn-mini {
+    background: #d97706; color: #ffffff; border: none; padding: 0.4rem 0.85rem;
+    border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-mini:hover { background: #b45309; }
+  .btn-lang-mini {
+    background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+    padding: 0.28rem 0.65rem; border-radius: 999px; font-weight: 700;
+    font-size: 0.78rem; cursor: pointer; margin-left: 0.45rem;
+    vertical-align: middle; transition: background 0.15s, transform 0.1s;
+    display: inline-flex; align-items: center; gap: 0.25rem;
+  }
+  .btn-lang-mini:hover { background: #fde68a; transform: scale(1.03); }
+  .wi-action-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+  }
+  .whatif-header-row {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 0.5rem; margin-bottom: 0.3rem;
+  }
+  .whatif-header-row .whatif-title { margin-bottom: 0; }
+  .wi-q-ans {
+    display: none;
+    margin-top: 0.65rem;
+    padding: 0.7rem 0.85rem;
+    background: #ffffff;
+    border-left: 4px solid var(--kw-red);
+    border-radius: 6px;
+    font-size: 0.91rem;
+  }
+
+  /* Rapid Concept Check Drill (2000–2026 Exam Traps) */
+  .concept-check-banner {
+    margin-top: 1.75rem; background: #ffffff; border: 2px solid #93c5fd;
+    border-radius: 14px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+  }
+  .drill-header-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 0.75rem; border-bottom: 2px solid #e0f2fe; padding-bottom: 0.75rem; margin-bottom: 1rem;
+  }
+  .drill-header-bar h2 { margin: 0; font-size: 1.3rem; color: #0f172a; }
+  .drill-controls-top { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .drill-badge {
+    background: #e0f2fe; color: #0369a1; font-weight: 700; font-size: 0.82rem;
+    padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid #bae6fd;
+  }
+  .drill-filter {
+    padding: 0.35rem 0.6rem; border-radius: 6px; border: 1px solid #cbd5e1;
+    font-size: 0.85rem; font-weight: 600; color: #1e293b; background: #f8fafc;
+  }
+  .drill-flex {
+    display: flex; gap: 1.35rem; align-items: center; justify-content: space-between;
+  }
+  .drill-main { flex: 1 1 auto; }
+  .drill-svg-wrap {
+    flex: 0 0 250px; background: #f8fafc; border: 1px solid #cbd5e1;
+    border-radius: 10px; padding: 0.5rem; display: flex; align-items: center; justify-content: center;
+  }
+  .drill-svg-wrap svg { width: 100%; height: auto; display: block; }
+  .quiz-row { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin-top: 0.75rem; }
+  .btn-action {
+    background: var(--accent); color: white; border: none; padding: 0.55rem 1rem;
+    border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+  }
+  .btn-action:hover { background: #0369a1; }
+  .btn-sec { background: #475569; }
+  .btn-sec:hover { background: #334155; }
+  .btn-all { background: #0f172a; }
+  .btn-all:hover { background: #1e293b; }
+
+  /* Full Bank Drawer for 2000-2026 Exam Traps */
+  .all-traps-grid {
+    display: none;
+    margin-top: 1.25rem;
+    border-top: 2px dashed #cbd5e1;
+    padding-top: 1.25rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .all-traps-grid.open { display: flex; }
+  .trap-item-card {
+    display: flex;
+    gap: 1.15rem;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+  }
+  @media (max-width: 640px) { .trap-item-card { flex-direction: column; } }
+  .trap-item-body { flex: 1 1 auto; }
+  .trap-item-svg {
+    flex: 0 0 230px; background: #ffffff; border: 1px solid #cbd5e1;
+    border-radius: 8px; padding: 0.4rem;
+  }
+  .trap-item-svg svg { width: 100%; height: auto; display: block; }
+  footer { text-align: center; padding: 1.5rem; color: #64748b; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="hdr_title">HKDSE / HKCEE Physics: Heat &amp; Gases Concept Explorer</h1>
+  <p id="hdr_sub">Complete 2000–2026 Concept Check Summary &amp; Interactive <span style="color:#fca5a5;font-weight:700;">What-If</span> Simulation Lab</p>
+  <div class="lang-toggle-wrap">
+    <button type="button" class="lang-btn" id="lang_toggle_btn">Chi / Eng (切換至繁體中文)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="nav-tabs">
+    <button type="button" class="tab-btn active" id="tab_btn_1" data-tab="t1">1. Temperature &amp; Thermometers</button>
+    <button type="button" class="tab-btn" id="tab_btn_2" data-tab="t2">2. Specific Heat Capacity</button>
+    <button type="button" class="tab-btn" id="tab_btn_3" data-tab="t3">3. Latent Heat &amp; Phase Change</button>
+    <button type="button" class="tab-btn" id="tab_btn_4" data-tab="t4">4. Heat Transfer Processes</button>
+    <button type="button" class="tab-btn" id="tab_btn_5" data-tab="t5">5. Ideal Gas Laws &amp; Kinetic Theory</button>
+  </div>
+
+  <!-- TOPIC 1: TEMPERATURE & THERMOMETERS -->
+  <div id="t1" class="topic-panel active">
+    <div class="grid">
+      <div class="card" id="t1_concept_card"></div>
+      <div class="card">
+        <h2 id="t1_sim_title">Interactive What-If Lab: Thermometer Calibration</h2>
+        <div class="control-group">
+          <label id="t1_lbl_type">Thermometer Type:</label>
+          <select id="t1_type">
+            <option value="res" id="t1_opt_res">Resistance Thermometer (&Omega;) [DSE 2012]</option>
+            <option value="tc" id="t1_opt_tc">Thermocouple (mV) [DSE 2026]</option>
+            <option value="liq" id="t1_opt_liq">Liquid-in-Glass Column (cm)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label><span id="t1_lbl_x0">Reading at Ice Point (X<sub>0</sub>):</span> <span id="t1_x0_val">20.0</span></label>
+          <input type="range" id="t1_x0" min="0" max="50" step="0.5" value="20">
+        </div>
+        <div class="control-group">
+          <label><span id="t1_lbl_x100">Reading at Steam Point (X<sub>100</sub>):</span> <span id="t1_x100_val">28.0</span></label>
+          <input type="range" id="t1_x100" min="5" max="150" step="0.5" value="28">
+        </div>
+        <div class="control-group">
+          <label><span id="t1_lbl_x">Measured Property (X<sub>&theta;</sub>):</span> <span id="t1_x_val">25.0</span></label>
+          <input type="range" id="t1_x" min="-10" max="160" step="0.5" value="25">
+        </div>
+        <div class="sim-output" id="t1_out"></div>
+        <div class="whatif-box" id="t1_whatif"></div>
+      </div>
+    </div>
+    <div class="topic-whatifs-section" id="t1_extra_whatifs"></div>
+  </div>
+
+  <!-- TOPIC 2: SPECIFIC HEAT CAPACITY -->
+  <div id="t2" class="topic-panel">
+    <div class="grid">
+      <div class="card" id="t2_concept_card"></div>
+      <div class="card">
+        <h2 id="t2_sim_title">Interactive What-If Lab: Calorimetry &amp; Heat Loss</h2>
+        <div class="control-group">
+          <label><span id="t2_lbl_m1">Hot Metal Mass (m<sub>1</sub>, kg):</span> <span id="t2_m1_val">0.20</span></label>
+          <input type="range" id="t2_m1" min="0.05" max="1.00" step="0.05" value="0.20">
+        </div>
+        <div class="control-group">
+          <label><span id="t2_lbl_c1">Metal Specific Heat Capacity c<sub>1</sub> (J/kg&deg;C):</span> <span id="t2_c1_val">450</span></label>
+          <input type="range" id="t2_c1" min="130" max="1000" step="10" value="450">
+        </div>
+        <div class="control-group">
+          <label><span id="t2_lbl_T1">Initial Metal Temp T<sub>1</sub> (&deg;C):</span> <span id="t2_T1_val">252</span></label>
+          <input type="range" id="t2_T1" min="60" max="400" step="2" value="252">
+        </div>
+        <div class="control-group">
+          <label><span id="t2_lbl_m2">Cold Water Mass (m<sub>2</sub>, kg) at 20&deg;C:</span> <span id="t2_m2_val">0.60</span></label>
+          <input type="range" id="t2_m2" min="0.10" max="2.00" step="0.05" value="0.60">
+        </div>
+        <div class="control-group">
+          <label><span id="t2_lbl_loss">What-If Heat Loss to Surroundings (%):</span> <span id="t2_loss_val">0%</span></label>
+          <input type="range" id="t2_loss" min="0" max="40" step="2" value="0">
+        </div>
+        <div class="sim-output" id="t2_out"></div>
+        <div class="whatif-box" id="t2_whatif"></div>
+      </div>
+    </div>
+    <div class="topic-whatifs-section" id="t2_extra_whatifs"></div>
+  </div>
+
+  <!-- TOPIC 3: LATENT HEAT & CHANGE OF STATE -->
+  <div id="t3" class="topic-panel">
+    <div class="grid">
+      <div class="card" id="t3_concept_card"></div>
+      <div class="card">
+        <h2 id="t3_sim_title">Interactive What-If Lab: Ice-Water Mixture &amp; Heating Curve</h2>
+        <div class="control-group">
+          <label><span id="t3_lbl_mice">Mass of Ice at 0&deg;C (g):</span> <span id="t3_mice_val">60</span></label>
+          <input type="range" id="t3_mice" min="10" max="300" step="5" value="60">
+        </div>
+        <div class="control-group">
+          <label><span id="t3_lbl_mw">Mass of Warm Water (g):</span> <span id="t3_mw_val">300</span></label>
+          <input type="range" id="t3_mw" min="50" max="600" step="10" value="300">
+        </div>
+        <div class="control-group">
+          <label><span id="t3_lbl_Tw">Initial Temp of Warm Water (&deg;C):</span> <span id="t3_Tw_val">25</span></label>
+          <input type="range" id="t3_Tw" min="5" max="90" step="1" value="25">
+        </div>
+        <div class="sim-output" id="t3_out"></div>
+        <canvas id="t3_canvas" width="460" height="175"></canvas>
+        <div class="whatif-box" id="t3_whatif"></div>
+      </div>
+    </div>
+    <div class="topic-whatifs-section" id="t3_extra_whatifs"></div>
+  </div>
+
+  <!-- TOPIC 4: HEAT TRANSFER PROCESSES -->
+  <div id="t4" class="topic-panel">
+    <div class="grid">
+      <div class="card" id="t4_concept_card"></div>
+      <div class="card">
+        <h2 id="t4_sim_title">Interactive What-If Lab: Cup Cooling Designer (DSE 2022)</h2>
+        <div class="control-group">
+          <label id="t4_lbl_lid">Lid Configuration:</label>
+          <select id="t4_lid">
+            <option value="none" id="t4_opt_none">Uncovered (Open Top - Evaporation &amp; Convection)</option>
+            <option value="lid" id="t4_opt_lid">Covered with Plastic Lid (Stops Evaporation/Convection)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label id="t4_lbl_surf">Outer Surface Finish:</label>
+          <select id="t4_surf">
+            <option value="black" id="t4_opt_black">Dull Black Paint (High IR Emission)</option>
+            <option value="paper" id="t4_opt_paper">Plain Matte Paper (Moderate IR Emission)</option>
+            <option value="foil" id="t4_opt_foil">Shiny Aluminium Foil (Low IR Emission)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label id="t4_lbl_wall">Wall Insulation:</label>
+          <select id="t4_wall">
+            <option value="thin" id="t4_opt_thin">Thin Single Wall (High Conduction)</option>
+            <option value="double" id="t4_opt_double">Double-Walled Trapped Air / Foam (Low Conduction)</option>
+          </select>
+        </div>
+        <div class="sim-output" id="t4_out"></div>
+        <canvas id="t4_canvas" width="460" height="175"></canvas>
+        <div class="whatif-box" id="t4_whatif"></div>
+      </div>
+    </div>
+    <div class="topic-whatifs-section" id="t4_extra_whatifs"></div>
+  </div>
+
+  <!-- TOPIC 5: IDEAL GAS LAWS & KINETIC THEORY -->
+  <div id="t5" class="topic-panel">
+    <div class="grid">
+      <div class="card" id="t5_concept_card"></div>
+      <div class="card">
+        <h2 id="t5_sim_title">Interactive What-If Lab: Piston Gas &amp; Kinetic Simulator</h2>
+        <div class="control-group">
+          <label id="t5_lbl_gas">Gas Species (Molar Mass M):</label>
+          <select id="t5_gas">
+            <option value="0.004" id="t5_opt_he">Helium (He, M = 4.0 g/mol) [DSE 2015, 2026]</option>
+            <option value="0.028" id="t5_opt_n2">Nitrogen (N&#8322;, M = 28.0 g/mol)</option>
+            <option value="0.032" id="t5_opt_o2">Oxygen (O&#8322;, M = 32.0 g/mol) [DSE 2015]</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label><span id="t5_lbl_n">Number of Moles (n, mol):</span> <span id="t5_n_val">0.25</span></label>
+          <input type="range" id="t5_n" min="0.10" max="1.00" step="0.05" value="0.25">
+        </div>
+        <div class="control-group">
+          <label><span id="t5_lbl_T">Absolute Temperature T (K):</span> <span id="t5_T_val">300 K (27&deg;C)</span></label>
+          <input type="range" id="t5_T" min="150" max="900" step="10" value="300">
+        </div>
+        <div class="control-group">
+          <label><span id="t5_lbl_V">Container Volume V (L = 10<sup>&minus;3</sup> m<sup>3</sup>):</span> <span id="t5_V_val">6.23</span></label>
+          <input type="range" id="t5_V" min="1.0" max="20.0" step="0.1" value="6.2">
+        </div>
+        <div class="sim-output" id="t5_out"></div>
+        <div class="whatif-box" id="t5_whatif"></div>
+      </div>
+    </div>
+    <div class="topic-whatifs-section" id="t5_extra_whatifs"></div>
+  </div>
+
+  <!-- WHAT-IF CONCEPT CHECK DRILL (2000–2026 EXAM TRAPS) -->
+  <div class="concept-check-banner">
+    <div class="drill-header-bar">
+      <h2 id="drill_title">What-If Concept Check Drill (2000–2026 Exam Traps)</h2>
+      <div class="drill-controls-top">
+        <span class="drill-badge" id="drill_counter">Question 1 / 12</span>
+        <select id="drill_topic_filter" class="drill-filter" aria-label="Filter Exam Traps by Topic">
+          <option value="all">All Topics (12 Exam Traps)</option>
+          <option value="t1">1. Temperature &amp; Thermometers</option>
+          <option value="t2">2. Specific Heat &amp; Calorimetry</option>
+          <option value="t3">3. Latent Heat &amp; Phase Change</option>
+          <option value="t4">4. Heat Transfer Processes</option>
+          <option value="t5">5. Ideal Gas Laws &amp; Kinetic Theory</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="drill-flex">
+      <div class="drill-main">
+        <div style="margin-bottom:0.45rem;" id="drill_meta_tag"></div>
+        <p id="drill_q" style="font-weight:600; font-size:1.04rem; margin-top:0;"></p>
+        <div class="quiz-row">
+          <button type="button" class="btn-action btn-sec" id="drill_btn_prev">&larr; Previous</button>
+          <button type="button" class="btn-action" id="drill_btn_show">Show Key Concept Explanation</button>
+          <button type="button" class="btn-action btn-sec" id="drill_btn_next">Next What-If Question &rarr;</button>
+          <button type="button" class="btn-action btn-all" id="drill_btn_toggle_all">View All 12 Traps &amp; SVG Diagrams</button>
+        </div>
+        <div id="drill_a" style="display:none; margin-top:0.85rem; padding:0.9rem; background:#f8fafc; border-left:4px solid var(--kw-red); border-radius:6px; font-size:0.95rem;"></div>
+      </div>
+      <div class="drill-svg-wrap" id="drill_svg_wrap" aria-label="What-If Physics SCG Diagram"></div>
+    </div>
+
+    <!-- Expandable Full 12-Trap List with SCG Diagrams -->
+    <div class="all-traps-grid" id="all_traps_grid"></div>
+  </div>
+</div>
+
+<footer id="footer_txt">
+  HKDSE &amp; HKCEE Physics Revision Lab &bull; Key exam marking terms are highlighted in <span class="kw">red and bold</span>.
+</footer>
+
+<script>
+(function() {
+  let lang = 'en';
+  let drillIdx = 0;
+  let currentFilter = 'all';
+
+  const i18n = {
+    en: {
+      hdr_title: 'HKDSE / HKCEE Physics: Heat &amp; Gases Concept Explorer',
+      hdr_sub: 'Complete 2000–2026 Concept Check Summary &amp; Interactive <span style="color:#fca5a5;font-weight:700;">What-If</span> Simulation Lab',
+      lang_btn: 'Chi / Eng (切換至繁體中文)',
+      tabs: [
+        '1. Temperature &amp; Thermometers',
+        '2. Specific Heat Capacity',
+        '3. Latent Heat &amp; Phase Change',
+        '4. Heat Transfer Processes',
+        '5. Ideal Gas Laws &amp; Kinetic Theory'
+      ],
+      t1_concept: '<h2>1. Concept Check: Temperature &amp; Thermometers</h2>' +
+        '<div class="formula-box">&theta; = [(X_&theta; &minus; X_0) / (X_100 &minus; X_0)] &times; 100&deg;C &nbsp;|&nbsp; T(K) = &theta;(&deg;C) + 273.15</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">Temperature</span> measures the degree of hotness and determines the direction of net <span class="kw">heat flow</span> until <span class="kw">thermal equilibrium</span> is reached.</li>' +
+        '<li><span class="kw">Thermometric properties</span> (liquid column length, electrical <span class="kw">resistance</span>, <span class="kw">thermocouple voltage</span>, gas pressure) must vary <span class="kw">linearly</span> with temperature between the <span class="kw">ice point (0&deg;C)</span> and <span class="kw">steam point (100&deg;C)</span> <span class="past-ref">DSE 2012, 2026</span>.</li>' +
+        '<li><span class="kw">Clinical thermometers</span> feature a <span class="kw">constriction</span> above the bulb to trap the mercury thread so the <span class="kw">maximum temperature</span> can be read after removal <span class="past-ref">CEE 2003</span>.</li>' +
+        '<li><span class="kw">Liquid-in-glass thermometers</span> fail above their <span class="kw">upper measuring range</span> or on small solid surfaces due to <span class="kw">poor thermal contact</span> and high <span class="kw">heat capacity</span> <span class="past-ref">DSE 2023</span>.</li>' +
+        '<li><span class="kw">Absolute zero (0 K = &minus;273.15&deg;C)</span> is the lowest possible temperature where molecules have <span class="kw">minimum internal energy</span> <span class="past-ref">DSE 2020; CEE 2003</span>.</li>' +
+        '</ul>',
+      t1_sim_title: 'Interactive What-If Lab: Thermometer Calibration',
+      t1_lbl_type: 'Thermometer Type:',
+      t1_opt_res: 'Resistance Thermometer (Ω) [DSE 2012]',
+      t1_opt_tc: 'Thermocouple (mV) [DSE 2026]',
+      t1_opt_liq: 'Liquid-in-Glass Column (cm)',
+      t1_lbl_x0: 'Reading at Ice Point (X<sub>0</sub>):',
+      t1_lbl_x100: 'Reading at Steam Point (X<sub>100</sub>):',
+      t1_lbl_x: 'Measured Property (X<sub>&theta;</sub>):',
+
+      t2_concept: '<h2>2. Concept Check: Heat Capacity &amp; Calorimetry</h2>' +
+        '<div class="formula-box">Q = m c &Delta;T = C &Delta;T &nbsp;|&nbsp; P &middot; t &middot; &eta; = m c &Delta;T</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">Internal energy (U)</span> is the sum of random <span class="kw">molecular kinetic energy</span> (linked to temperature) and <span class="kw">molecular potential energy</span> (linked to intermolecular separation/state).</li>' +
+        '<li><span class="kw">Specific heat capacity (c)</span> is the energy required to raise <span class="kw">1 kg</span> of a substance by <span class="kw">1 K (1&deg;C)</span>. Water has a very <span class="kw">high specific heat capacity</span> (4200 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>), making it ideal as an <span class="kw">engine coolant</span> <span class="past-ref">CEE 2006, 2011</span>.</li>' +
+        '<li>In <span class="kw">method of mixtures</span> (calorimetry), <span class="kw">heat lost by hot body = heat gained by cold body</span> assuming <span class="kw">no heat loss to surroundings</span> <span class="past-ref">DSE 2013, 2023, 2025</span>.</li>' +
+        '<li>In <span class="kw">electrical heating experiments</span>, <span class="kw">heat loss to surroundings</span> makes &Delta;T smaller, causing <span class="kw">experimental c</span> to be <span class="kw">larger than the true value</span> <span class="past-ref">DSE 2015; CEE 2008</span>.</li>' +
+        '<li>After switching off an immersion heater, thermometer temperature <span class="kw">continues to rise slightly</span> because the heater is hotter than the block and <span class="kw">heat continues conducting</span> until <span class="kw">thermal equilibrium</span> <span class="past-ref">DSE 2015</span>.</li>' +
+        '</ul>',
+      t2_sim_title: 'Interactive What-If Lab: Calorimetry &amp; Heat Loss',
+      t2_lbl_m1: 'Hot Metal Mass (m<sub>1</sub>, kg):',
+      t2_lbl_c1: 'Metal Specific Heat Capacity c<sub>1</sub> (J/kg&deg;C):',
+      t2_lbl_T1: 'Initial Metal Temp T<sub>1</sub> (&deg;C):',
+      t2_lbl_m2: 'Cold Water Mass (m<sub>2</sub>, kg) at 20&deg;C:',
+      t2_lbl_loss: 'What-If Heat Loss to Surroundings (%):',
+
+      t3_concept: '<h2>3. Concept Check: Latent Heat &amp; Evaporation</h2>' +
+        '<div class="formula-box">Q = m l_f &nbsp;(fusion) &nbsp;|&nbsp; Q = m l_v &nbsp;(vaporization)</div>' +
+        '<ul class="concept-list">' +
+        '<li>During <span class="kw">melting</span> or <span class="kw">boiling</span>, temperature remains <span class="kw">constant</span>; absorbed <span class="kw">latent heat</span> overcomes <span class="kw">intermolecular attractive forces</span>, increasing <span class="kw">molecular potential energy</span> while <span class="kw">average molecular kinetic energy</span> stays unchanged <span class="past-ref">DSE 2014; CEE 2000, 2009</span>.</li>' +
+        '<li><span class="kw">100&deg;C steam</span> causes far worse burns than <span class="kw">100&deg;C boiling water</span> because condensing steam releases huge <span class="kw">latent heat of vaporization</span> (2.26 &times; 10<sup>6</sup> J kg<sup>&minus;1</sup>) onto skin <span class="past-ref">DSE 2018; CEE 2005</span>.</li>' +
+        '<li><span class="kw">Ice-water mixtures:</span> Always check whether the warm liquid releases enough energy to melt <span class="kw">all the ice</span>; if not, <span class="kw">unmelted ice remains at 0&deg;C</span> <span class="past-ref">DSE 2012, 2021</span>.</li>' +
+        '<li><span class="kw">Evaporation</span> occurs at <span class="kw">any temperature</span> from the <span class="kw">liquid surface</span> as faster molecules escape, lowering the <span class="kw">average kinetic energy</span> of remaining molecules (<span class="kw">cooling effect</span>) <span class="past-ref">DSE 2023; CEE 2009</span>.</li>' +
+        '<li>Rate of evaporation increases with <span class="kw">higher temperature</span>, <span class="kw">larger surface area</span>, <span class="kw">wind/airflow</span>, and <span class="kw">lower relative humidity</span> <span class="past-ref">DSE 2023; CEE 2009</span>.</li>' +
+        '</ul>',
+      t3_sim_title: 'Interactive What-If Lab: Ice-Water Mixture &amp; Heating Curve',
+      t3_lbl_mice: 'Mass of Ice at 0&deg;C (g):',
+      t3_lbl_mw: 'Mass of Warm Water (g):',
+      t3_lbl_Tw: 'Initial Temp of Warm Water (&deg;C):',
+
+      t4_concept: '<h2>4. Concept Check: Conduction, Convection &amp; Radiation</h2>' +
+        '<div class="formula-box">Conduction (vibrations/free e&minus;) &bull; Convection (density difference) &bull; Radiation (IR waves)</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">Conduction:</span> Metals are <span class="kw">good conductors</span> (free electrons), whereas <span class="kw">wood, plastic, water, and trapped air</span> are <span class="kw">poor conductors (insulators)</span> <span class="past-ref">DSE 2015, 2016, 2017; CEE 2007</span>.</li>' +
+        '<li><span class="kw">Convection:</span> Occurs in <span class="kw">fluids (liquids &amp; gases)</span> only. Warm fluid expands, becomes <span class="kw">less dense, and rises</span>; cold fluid is <span class="kw">denser and sinks</span> (e.g., <span class="kw">air conditioners placed high</span>, heating elements placed low) <span class="past-ref">DSE 2016, 2022; CEE 2001</span>.</li>' +
+        '<li><span class="kw">Radiation:</span> Transfer via <span class="kw">infra-red electromagnetic waves</span> requiring <span class="kw">no medium</span>. <span class="kw">Dull black surfaces</span> are the <span class="kw">best emitters and absorbers</span>; <span class="kw">shiny silvery surfaces</span> are <span class="kw">poor emitters/absorbers and good reflectors</span> <span class="past-ref">DSE 2021, 2022, 2024; CEE 2001, 2010</span>.</li>' +
+        '<li><span class="kw">Vacuum flask:</span> <span class="kw">Vacuum</span> stops <span class="kw">conduction and convection</span>; <span class="kw">silvery walls</span> reduce <span class="kw">radiation</span>; <span class="kw">plastic stopper</span> reduces conduction &amp; <span class="kw">evaporation</span> <span class="past-ref">CEE 2006</span>.</li>' +
+        '<li><span class="kw">Greenhouse effect:</span> <span class="kw">Short-wavelength</span> solar radiation enters glass easily, while <span class="kw">long-wavelength IR</span> emitted by warm soil is <span class="kw">trapped by glass</span> <span class="past-ref">DSE 2017</span>.</li>' +
+        '</ul>',
+      t4_sim_title: 'Interactive What-If Lab: Cup Cooling Designer (DSE 2022)',
+      t4_lbl_lid: 'Lid Configuration:',
+      t4_opt_none: 'Uncovered (Open Top - Evaporation & Convection)',
+      t4_opt_lid: 'Covered with Plastic Lid (Stops Evaporation/Convection)',
+      t4_lbl_surf: 'Outer Surface Finish:',
+      t4_opt_black: 'Dull Black Paint (High IR Emission)',
+      t4_opt_paper: 'Plain Matte Paper (Moderate IR Emission)',
+      t4_opt_foil: 'Shiny Aluminium Foil (Low IR Emission)',
+      t4_lbl_wall: 'Wall Insulation:',
+      t4_opt_thin: 'Thin Single Wall (High Conduction)',
+      t4_opt_double: 'Double-Walled Trapped Air / Foam (Low Conduction)',
+
+      t5_concept: '<h2>5. Concept Check: Ideal Gas Laws &amp; Kinetic Theory</h2>' +
+        '<div class="formula-box">pV = nRT = NkT &nbsp;|&nbsp; p = &frac13; &rho; c<sub>rms</sub><sup>2</sup> &nbsp;|&nbsp; E<sub>k,avg</sub> = &frac32; kT</div>' +
+        '<ul class="concept-list">' +
+        '<li>Always convert temperature to <span class="kw">Kelvin (T = &theta; + 273)</span> before applying <span class="kw">Boyle\'s law</span> (p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>), <span class="kw">Charles\'s law</span> (V &prop; T), <span class="kw">Pressure law</span> (p &prop; T), or <span class="kw">pV = nRT</span> <span class="past-ref">DSE 2018, 2019; CEE 2007</span>.</li>' +
+        '<li><span class="kw">Dead space volume (V<sub>0</sub>):</span> In syringe/Bourdon gauge experiments, total gas volume is <span class="kw">V<sub>syringe</sub> + V<sub>0</sub></span> <span class="past-ref">DSE 2016; CEE 2003</span>.</li>' +
+        '<li><span class="kw">Microscopic explanation of pressure:</span> Gas molecules collide <span class="kw">elastically</span> with container walls, exerting an average force equal to the <span class="kw">rate of change of momentum</span> per unit area <span class="past-ref">DSE 2026</span>.</li>' +
+        '<li>At the <span class="kw">same temperature T</span>, different ideal gases (e.g. He vs O<sub>2</sub>) have the <span class="kw">same average molecular kinetic energy</span> (&frac32;kT), though lighter molecules have higher <span class="kw">root-mean-square speed</span> (c<sub>rms</sub> = &radic;(3RT/M)) <span class="past-ref">DSE 2015, 2021, 2025; CEE 2011</span>.</li>' +
+        '<li><span class="kw">Key Assumption Check:</span> Ideal gas molecules move <span class="kw">randomly</span> with a <span class="kw">distribution of speeds</span> (NOT identical speeds), have <span class="kw">negligible volume</span>, and exert <span class="kw">zero intermolecular forces</span> except during brief elastic collisions <span class="past-ref">DSE 2024</span>.</li>' +
+        '</ul>',
+      t5_sim_title: 'Interactive What-If Lab: Piston Gas &amp; Kinetic Simulator',
+      t5_lbl_gas: 'Gas Species (Molar Mass M):',
+      t5_opt_he: 'Helium (He, M = 4.0 g/mol) [DSE 2015, 2026]',
+      t5_opt_n2: 'Nitrogen (N₂, M = 28.0 g/mol)',
+      t5_opt_o2: 'Oxygen (O₂, M = 32.0 g/mol) [DSE 2015]',
+      t5_lbl_n: 'Number of Moles (n, mol):',
+      t5_lbl_T: 'Absolute Temperature T (K):',
+      t5_lbl_V: 'Container Volume V (L = 10<sup>&minus;3</sup> m<sup>3</sup>):',
+
+      extra_wi_heading: 'Topic What-If Scenarios &amp; Visual Concept Check (3 Exam Situations)',
+      btn_show_ans: 'Show Explanation',
+      btn_hide_ans: 'Hide Explanation',
+      drill_title: 'What-If Concept Check Drill (2000–2026 Exam Traps)',
+      drill_btn_prev: '&larr; Previous',
+      drill_btn_show: 'Show Key Concept Explanation',
+      drill_btn_next: 'Next What-If Question &rarr;',
+      drill_btn_all_open: 'View All 12 Traps &amp; SVG Diagrams',
+      drill_btn_all_close: 'Hide Full Trap List',
+      filter_opts: [
+        'All Topics (12 Exam Traps)',
+        '1. Temperature & Thermometers',
+        '2. Specific Heat & Calorimetry',
+        '3. Latent Heat & Phase Change',
+        '4. Heat Transfer Processes',
+        '5. Ideal Gas Laws & Kinetic Theory'
+      ],
+      footer_txt: 'HKDSE &amp; HKCEE Physics Revision Lab &bull; Key exam marking terms are highlighted in <span class="kw">red and bold</span>.'
+    },
+    zh: {
+      hdr_title: 'HKDSE / HKCEE 物理：熱學與氣體 (Heat &amp; Gases) 核心概念探索器',
+      hdr_sub: '2000–2026 歷屆試題概念總結及互動 <span style="color:#fca5a5;font-weight:700;">假設情境 (What-If)</span> 模擬實驗室',
+      lang_btn: 'Chi / Eng (Switch to English)',
+      tabs: [
+        '1. 溫度與溫度計',
+        '2. 比熱容量與量熱法',
+        '3. 潛熱與物態變化',
+        '4. 熱傳遞過程',
+        '5. 理想氣體定律與分子運動論'
+      ],
+      t1_concept: '<h2>1. 概念核對：溫度與溫度計</h2>' +
+        '<div class="formula-box">&theta; = [(X_&theta; &minus; X_0) / (X_100 &minus; X_0)] &times; 100&deg;C &nbsp;|&nbsp; T(K) = &theta;(&deg;C) + 273.15</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">溫度 (Temperature)</span> 量度物體的冷熱程度，並決定淨<span class="kw">熱流方向 (heat flow)</span>，直至兩者達到<span class="kw">熱平衡 (thermal equilibrium)</span>。</li>' +
+        '<li><span class="kw">測溫性質 (Thermometric properties)</span>（如液柱長度、<span class="kw">電阻 (resistance)</span>、<span class="kw">熱電偶電壓 (thermocouple voltage)</span>、氣體壓強）在<span class="kw">冰點 (0&deg;C)</span> 與<span class="kw">汽點 (100&deg;C)</span> 之間必須隨溫度作<span class="kw">線性變化 (vary linearly)</span> <span class="past-ref">DSE 2012, 2026</span>。</li>' +
+        '<li><span class="kw">體溫計 (Clinical thermometers)</span> 的玻璃泡上方設有<span class="kw">縮窄處 (constriction)</span>，在離開人體冷卻時截斷水銀柱，以便讀出<span class="kw">最高溫度 (maximum temperature)</span> <span class="past-ref">CEE 2003</span>。</li>' +
+        '<li><span class="kw">玻管液體溫度計 (Liquid-in-glass thermometers)</span> 若超過<span class="kw">量度上限 (upper measuring range)</span> 會爆裂，且因<span class="kw">熱接觸不良 (poor thermal contact)</span> 及<span class="kw">熱容量 (heat capacity)</span> 較大，不適合直接測量小型固體表面溫度 <span class="past-ref">DSE 2023</span>。</li>' +
+        '<li><span class="kw">絕對零度 (Absolute zero: 0 K = &minus;273.15&deg;C)</span> 是理論最低溫度，此時物質分子具有<span class="kw">最小內能 (minimum internal energy)</span> <span class="past-ref">DSE 2020; CEE 2003</span>。</li>' +
+        '</ul>',
+      t1_sim_title: '互動假設實驗室：溫度計校準 (Calibration)',
+      t1_lbl_type: '溫度計種類：',
+      t1_opt_res: '電阻溫度計 (Ω) [DSE 2012]',
+      t1_opt_tc: '熱電偶溫度計 (mV) [DSE 2026]',
+      t1_opt_liq: '玻管液體溫度計液柱長度 (cm)',
+      t1_lbl_x0: '冰點讀數 (X<sub>0</sub> at 0&deg;C)：',
+      t1_lbl_x100: '汽點讀數 (X<sub>100</sub> at 100&deg;C)：',
+      t1_lbl_x: '實測測溫性質讀數 (X<sub>&theta;</sub>)：',
+
+      t2_concept: '<h2>2. 概念核對：比熱容量與量熱法</h2>' +
+        '<div class="formula-box">Q = m c &Delta;T = C &Delta;T &nbsp;|&nbsp; P &middot; t &middot; &eta; = m c &Delta;T</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">內能 (Internal energy, U)</span> 是物質內所有分子的無規<span class="kw">分子動能 (molecular kinetic energy)</span>（取決於溫度）與<span class="kw">分子勢能 (molecular potential energy)</span>（取決於分子間距／物態）之總和。</li>' +
+        '<li><span class="kw">比熱容量 (Specific heat capacity, c)</span> 是使 <span class="kw">1 kg</span> 物質溫度升高 <span class="kw">1 K (1&deg;C)</span> 所需的能量。水的<span class="kw">比熱容量極高</span> (4200 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>)，最適合作為汽車<span class="kw">引擎冷卻劑 (engine coolant)</span> <span class="past-ref">CEE 2006, 2011</span>。</li>' +
+        '<li>在<span class="kw">混合法 (method of mixtures)</span> 中，假設<span class="kw">沒有熱量散失至周圍環境 (no heat loss to surroundings)</span>，則<span class="kw">高溫物體失去的熱量 = 低溫物體吸收的熱量</span> <span class="past-ref">DSE 2013, 2023, 2025</span>。</li>' +
+        '<li>在<span class="kw">電熱法實驗</span>中，由於<span class="kw">熱量散失至周圍環境 (heat loss to surroundings)</span>，實測溫升 &Delta;T 偏小，導致<span class="kw">實驗測得的 c 值大於真實值 (larger than true value)</span> <span class="past-ref">DSE 2015; CEE 2008</span>。</li>' +
+        '<li>關掉浸沒式電熱器後，溫度計讀數仍會<span class="kw">繼續輕微上升 (continues to rise slightly)</span>，因為電熱器溫度高於金屬塊，<span class="kw">熱量繼續傳導 (heat continues conducting)</span> 直至達致<span class="kw">熱平衡 (thermal equilibrium)</span> <span class="past-ref">DSE 2015</span>。</li>' +
+        '</ul>',
+      t2_sim_title: '互動假設實驗室：混合法量熱與熱散失影響',
+      t2_lbl_m1: '高溫金屬質量 (m<sub>1</sub>, kg)：',
+      t2_lbl_c1: '金屬比熱容量 c<sub>1</sub> (J/kg&deg;C)：',
+      t2_lbl_T1: '金屬初始溫度 T<sub>1</sub> (&deg;C)：',
+      t2_lbl_m2: '20&deg;C 冷水質量 (m<sub>2</sub>, kg)：',
+      t2_lbl_loss: '假設散失至周圍環境的熱量百分比 (%)：',
+
+      t3_concept: '<h2>3. 概念核對：潛熱、物態變化與蒸發</h2>' +
+        '<div class="formula-box">Q = m l_f &nbsp;(熔解) &nbsp;|&nbsp; Q = m l_v &nbsp;(汽化)</div>' +
+        '<ul class="concept-list">' +
+        '<li>在<span class="kw">熔解 (melting)</span> 或<span class="kw">沸騰 (boiling)</span> 過程中，溫度保持<span class="kw">不變 (constant)</span>；吸收的<span class="kw">潛熱 (latent heat)</span> 用於克服<span class="kw">分子間引力 (intermolecular attractive forces)</span>，使<span class="kw">分子勢能 (molecular potential energy)</span> 增加，而<span class="kw">平均分子動能 (average molecular kinetic energy)</span> 保持不變 <span class="past-ref">DSE 2014; CEE 2000, 2009</span>。</li>' +
+        '<li><span class="kw">100&deg;C 水蒸氣</span>造成的燙傷遠較同質量 <span class="kw">100&deg;C 沸水</span>嚴重，因為水蒸氣在皮膚凝結時會釋放龐大的<span class="kw">汽化潛熱 (latent heat of vaporization)</span> (2.26 &times; 10<sup>6</sup> J kg<sup>&minus;1</sup>) <span class="past-ref">DSE 2018; CEE 2005</span>。</li>' +
+        '<li><span class="kw">冰水混合物計算：</span>必須先檢驗溫水降至 0&deg;C 釋放的能量是否足以熔解<span class="kw">所有冰塊</span>；若不足夠，<span class="kw">未熔解的冰與水將維持在 0&deg;C</span> <span class="past-ref">DSE 2012, 2021</span>。</li>' +
+        '<li><span class="kw">蒸發 (Evaporation)</span> 可在<span class="kw">任何溫度 (any temperature)</span> 於<span class="kw">液體表面 (liquid surface)</span> 發生；動能較高的分子逃逸後，餘下分子的<span class="kw">平均動能下降</span>，產生<span class="kw">致冷效應 (cooling effect)</span> <span class="past-ref">DSE 2023; CEE 2009</span>。</li>' +
+        '<li>蒸發速率隨<span class="kw">較高溫度</span>、<span class="kw">較大表面積</span>、<span class="kw">空氣流動／大風</span>及<span class="kw">較低相對濕度 (lower relative humidity)</span> 而加快 <span class="past-ref">DSE 2023; CEE 2009</span>。</li>' +
+        '</ul>',
+      t3_sim_title: '互動假設實驗室：冰水混合物與加熱曲線',
+      t3_lbl_mice: '0&deg;C 冰塊質量 (g)：',
+      t3_lbl_mw: '溫水質量 (g)：',
+      t3_lbl_Tw: '溫水初始溫度 (&deg;C)：',
+
+      t4_concept: '<h2>4. 概念核對：傳導、對流與輻射</h2>' +
+        '<div class="formula-box">傳導 (分子振動/自由電子) &bull; 對流 (密度差異) &bull; 輻射 (紅外線電磁波)</div>' +
+        '<ul class="concept-list">' +
+        '<li><span class="kw">傳導 (Conduction)：</span>金屬因含有自由電子而是<span class="kw">良導熱體 (good conductors)</span>；<span class="kw">木、塑膠、水及困住的空氣 (trapped air)</span> 則是<span class="kw">不良導熱體／絕緣體 (poor conductors / insulators)</span> <span class="past-ref">DSE 2015, 2016, 2017; CEE 2007</span>。</li>' +
+        '<li><span class="kw">對流 (Convection)：</span>僅發生於<span class="kw">流體 (fluids：液體與氣體)</span>。受熱流體膨脹、<span class="kw">密度變低而上升 (less dense and rises)</span>；冷流體<span class="kw">密度較高而下沉 (denser and sinks)</span>（如<span class="kw">冷氣機安裝在近天花板處</span>） <span class="past-ref">DSE 2016, 2022; CEE 2001</span>。</li>' +
+        '<li><span class="kw">輻射 (Radiation)：</span>透過<span class="kw">紅外線電磁波 (infra-red waves)</span> 傳熱，<span class="kw">無需介質 (no medium)</span>。<span class="kw">暗黑色表面 (dull black surfaces)</span> 是<span class="kw">最佳輻射發射體與吸收體</span>；<span class="kw">光亮銀色表面 (shiny silvery surfaces)</span> 是<span class="kw">不良發射體／吸收體及良好反射體</span> <span class="past-ref">DSE 2021, 2022, 2024; CEE 2001, 2010</span>。</li>' +
+        '<li><span class="kw">真空瓶 (Vacuum flask)：</span><span class="kw">真空層</span>阻隔<span class="kw">傳導與對流</span>；<span class="kw">銀色內壁</span>減少<span class="kw">輻射</span>；<span class="kw">塑膠瓶塞</span>減少傳導及<span class="kw">蒸發</span> <span class="past-ref">CEE 2006</span>。</li>' +
+        '<li><span class="kw">溫室效應 (Greenhouse effect)：</span><span class="kw">短波長 (short-wavelength)</span> 太陽輻射能穿透玻璃，而溫熱泥土發出的<span class="kw">長波長紅外線 (long-wavelength IR)</span> 則<span class="kw">無法穿透玻璃</span>而被困在室內 <span class="past-ref">DSE 2017</span>。</li>' +
+        '</ul>',
+      t4_sim_title: '互動假設實驗室：熱水杯冷卻設計模擬器 (DSE 2022)',
+      t4_lbl_lid: '杯蓋配置：',
+      t4_opt_none: '無蓋（敞開頂部 — 允許蒸發與對流）',
+      t4_opt_lid: '蓋上塑膠杯蓋（阻擋蒸發與對流）',
+      t4_lbl_surf: '杯身外表面處理：',
+      t4_opt_black: '暗黑色塗層（高紅外線輻射發射率）',
+      t4_opt_paper: '普通啞面紙杯（中等紅外線輻射發射率）',
+      t4_opt_foil: '光亮鋁箔包裹（極低紅外線輻射發射率）',
+      t4_lbl_wall: '杯壁隔熱設計：',
+      t4_opt_thin: '單層薄壁（傳導散熱較快）',
+      t4_opt_double: '雙層困住空氣／發泡膠壁（不良導熱體）',
+
+      t5_concept: '<h2>5. 概念核對：理想氣體定律與分子運動論</h2>' +
+        '<div class="formula-box">pV = nRT = NkT &nbsp;|&nbsp; p = &frac13; &rho; c<sub>rms</sub><sup>2</sup> &nbsp;|&nbsp; E<sub>k,avg</sub> = &frac32; kT</div>' +
+        '<ul class="concept-list">' +
+        '<li>應用<span class="kw">玻意耳定律</span> (p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>)、<span class="kw">查理定律</span> (V &prop; T)、<span class="kw">壓強定律</span> (p &prop; T) 或 <span class="kw">pV = nRT</span> 前，必須先將攝氏溫度轉換為<span class="kw">開氏溫標 Kelvin (T = &theta; + 273)</span> <span class="past-ref">DSE 2018, 2019; CEE 2007</span>。</li>' +
+        '<li><span class="kw">死空間體積 (Dead space volume, V<sub>0</sub>)：</span>在針筒與波登管氣壓計實驗中，被困氣體總體積為 <span class="kw">V<sub>syringe</sub> + V<sub>0</sub></span> <span class="past-ref">DSE 2016; CEE 2003</span>。</li>' +
+        '<li><span class="kw">氣體壓強的微觀解釋：</span>氣體分子與器壁作<span class="kw">彈性碰撞 (elastic collisions)</span>，單位面積所受的平均力等於分子碰撞器壁時的<span class="kw">動量變化率 (rate of change of momentum)</span> <span class="past-ref">DSE 2026</span>。</li>' +
+        '<li>在<span class="kw">相同溫度 T</span> 下，不同理想氣體（如氦氣 He 與氧氣 O<sub>2</sub>）具有<span class="kw">相同的平均分子動能 (same average molecular kinetic energy)</span> (&frac32;kT)，但摩爾質量較小的分子具有較高的<span class="kw">方均根速率 (root-mean-square speed)</span> (c<sub>rms</sub> = &radic;(3RT/M)) <span class="past-ref">DSE 2015, 2021, 2025; CEE 2011</span>。</li>' +
+        '<li><span class="kw">理想氣體假設核對：</span>氣體分子作<span class="kw">無規運動 (random motion)</span> 且具有<span class="kw">不同的速率分佈 (distribution of speeds)</span>（並非所有分子速率相同）、分子本身體積可忽略，且除碰撞瞬間外<span class="kw">沒有分子間作用力 (zero intermolecular forces)</span> <span class="past-ref">DSE 2024</span>。</li>' +
+        '</ul>',
+      t5_sim_title: '互動假設實驗室：活塞氣體與分子運動模擬器',
+      t5_lbl_gas: '氣體種類 (摩爾質量 M)：',
+      t5_opt_he: '氦氣 (He, M = 4.0 g/mol) [DSE 2015, 2026]',
+      t5_opt_n2: '氮氣 (N₂, M = 28.0 g/mol)',
+      t5_opt_o2: '氧氣 (O₂, M = 32.0 g/mol) [DSE 2015]',
+      t5_lbl_n: '氣體摩爾數 (n, mol)：',
+      t5_lbl_T: '絕對溫度 T (K)：',
+      t5_lbl_V: '容器體積 V (L = 10<sup>&minus;3</sup> m<sup>3</sup>)：',
+
+      extra_wi_heading: '本課題假設情境與圖像概念測試（3 道歷屆考試重點題）',
+      btn_show_ans: '顯示關鍵解析',
+      btn_hide_ans: '隱藏解析',
+      drill_title: '假設情境概念測試 (2000–2026 歷屆考試陷阱題)',
+      drill_btn_prev: '&larr; 上一題',
+      drill_btn_show: '顯示關鍵概念解析',
+      drill_btn_next: '下一道假設問題 &rarr;',
+      drill_btn_all_open: '展開全部 12 題考試陷阱與 SCG 示意圖',
+      drill_btn_all_close: '收起全部題目列表',
+      filter_opts: [
+        '全部課題（12 道考試陷阱題）',
+        '1. 溫度與溫度計',
+        '2. 比熱容量與量熱法',
+        '3. 潛熱與物態變化',
+        '4. 熱傳遞過程',
+        '5. 理想氣體定律與分子運動論'
+      ],
+      footer_txt: 'HKDSE &amp; HKCEE 物理溫習模擬實驗室 &bull; 公開試得分關鍵詞以<span class="kw">紅色粗體</span>標示。'
+    }
+  };
+
+  /* 3 Dedicated What-If Questions + SVG Diagrams for EACH of the 5 Topics */
+  const topicWhatIfData = {
+    t1: [
+      {
+        q_en: 'What if a clinical thermometer is shaken down to 35°C, used on a 38.5°C patient, and then placed into a 25°C room? What does it read?',
+        a_en: 'It still reads <span class="kw">38.5°C</span>! The narrow <span class="kw">constriction</span> above the bulb prevents the mercury thread from contracting back into the bulb upon cooling, trapping the <span class="kw">maximum temperature</span> until shaken down <span class="past-ref">CEE 2003</span>.',
+        q_zh: '假設一支體溫計甩至 35°C 後量度 38.5°C 的病人，再放回 25°C 室溫中，其讀數是多少？',
+        a_zh: '讀數仍為 <span class="kw">38.5°C</span>！玻璃泡上方的<span class="kw">縮窄處 (constriction)</span> 阻止冷卻收縮的水銀柱退回玻璃泡，截斷並保留<span class="kw">最高溫度</span>直至用力甩動 <span class="past-ref">CEE 2003</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<text x="110" y="19" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Clinical Thermometer Constriction</text>' +
+          '<ellipse cx="32" cy="58" rx="18" ry="12" fill="#dc2626"/>' +
+          '<rect x="48" y="51" width="152" height="14" rx="5" fill="#e2e8f0" stroke="#64748b"/>' +
+          '<path d="M56,51 L62,56 L68,51 M56,65 L62,60 L68,65" fill="none" stroke="#0f172a" stroke-width="1.5"/>' +
+          '<rect x="65" y="54" width="88" height="8" fill="#dc2626"/>' +
+          '<line x1="62" y1="45" x2="62" y2="30" stroke="#b45309" stroke-width="1.5"/>' +
+          '<text x="62" y="27" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#b45309">Constriction</text>' +
+          '<line x1="153" y1="67" x2="153" y2="85" stroke="#dc2626" stroke-width="1.5"/>' +
+          '<text x="153" y="96" text-anchor="middle" font-size="9" font-weight="bold" fill="#dc2626">Trapped at 38.5°C</text>' +
+          '<text x="110" y="116" text-anchor="middle" font-size="8.5" fill="#475569">Break prevents return in 25°C room</text>' +
+          '</svg>'
+      },
+      {
+        q_en: 'What if a resistance thermometer is calibrated only at 0°C and 100°C, but its R–θ curve actually bows downward (non-linear) in between? How does its 50°C reading compare with true 50°C?',
+        a_en: 'Because the actual resistance at 50°C is <span class="kw">lower</span> than the straight calibration line, linear interpolation gives a reading <span class="kw">lower than 50°C</span>. Accurate thermometers require a <span class="kw">linear thermometric property</span> <span class="past-ref">DSE 2012</span>.',
+        q_zh: '假設電阻溫度計僅在 0°C 及 100°C 校準，但實際 R–θ 曲線在中間向下彎曲（非線性），在真實 50°C 時其讀數會如何？',
+        a_zh: '由於實際在 50°C 的電阻<span class="kw">低於</span>直線校準線，線性內插算出的讀數會<span class="kw">低於 50°C</span>。準確溫度計必須採用<span class="kw">線性變化的測溫性質</span> <span class="past-ref">DSE 2012</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<line x1="36" y1="18" x2="36" y2="105" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="36" y1="105" x2="198" y2="105" stroke="#334155" stroke-width="1.5"/>' +
+          '<text x="16" y="24" font-size="9" font-weight="bold" fill="#0f172a">R</text>' +
+          '<text x="186" y="118" font-size="9" font-weight="bold" fill="#0f172a">θ</text>' +
+          '<line x1="44" y1="92" x2="184" y2="26" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,3"/>' +
+          '<path d="M44,92 Q114,78 184,26" fill="none" stroke="#dc2626" stroke-width="2.2"/>' +
+          '<circle cx="114" cy="69" r="3.5" fill="#dc2626"/>' +
+          '<line x1="114" y1="69" x2="92" y2="69" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="2,2"/>' +
+          '<line x1="92" y1="69" x2="92" y2="105" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="2,2"/>' +
+          '<text x="114" y="117" text-anchor="middle" font-size="8" fill="#334155">50°C</text>' +
+          '<text x="84" y="117" text-anchor="middle" font-size="8" font-weight="bold" fill="#16a34a">&lt;50°</text>' +
+          '<text x="135" y="34" font-size="8" fill="#0284c7">Linear fit</text>' +
+          '<text x="145" y="65" font-size="8" fill="#dc2626">Actual R</text>' +
+          '</svg>'
+      },
+      {
+        q_en: 'What if a liquid-in-glass thermometer is redesigned with a larger bulb and a narrower capillary bore? How do its sensitivity and range change?',
+        a_en: 'More liquid expands per °C into a thinner bore, so the thread moves much farther: <span class="kw">sensitivity increases</span>, while the <span class="kw">measuring range decreases</span> (and response becomes slower due to larger <span class="kw">heat capacity</span>).',
+        q_zh: '假設將玻管液體溫度計改為較大的玻璃泡及較幼的毛細管，其靈敏度與量度範圍會如何改變？',
+        a_zh: '每升高 1°C 有更多液體膨脹並擠入更幼的管內，液柱移動距離大增：<span class="kw">靈敏度提高 (sensitivity increases)</span>，但<span class="kw">量度範圍收窄 (range decreases)</span>（且因<span class="kw">熱容量</span>增大而反應變慢）。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<text x="62" y="19" text-anchor="middle" font-size="9" font-weight="bold" fill="#475569">Standard</text>' +
+          '<circle cx="62" cy="96" r="11" fill="#0284c7"/>' +
+          '<rect x="58" y="28" width="8" height="60" fill="#e2e8f0" stroke="#64748b"/>' +
+          '<rect x="59.5" y="64" width="5" height="24" fill="#0284c7"/>' +
+          '<text x="155" y="19" text-anchor="middle" font-size="9" font-weight="bold" fill="#dc2626">Big Bulb + Thin Bore</text>' +
+          '<circle cx="155" cy="94" r="16" fill="#dc2626"/>' +
+          '<rect x="152.5" y="26" width="5" height="54" fill="#e2e8f0" stroke="#64748b"/>' +
+          '<rect x="153.5" y="34" width="3" height="46" fill="#dc2626"/>' +
+          '<path d="M165,64 L165,36" stroke="#16a34a" stroke-width="2"/>' +
+          '<polygon points="162,38 165,31 168,38" fill="#16a34a"/>' +
+          '<text x="172" y="52" font-size="8" font-weight="bold" fill="#16a34a">ΔL ↑↑</text>' +
+          '<text x="110" y="120" text-anchor="middle" font-size="8.5" fill="#0f172a">Higher Sensitivity, Narrower Range</text>' +
+          '</svg>'
+      }
+    ],
+    t2: [
+      {
+        q_en: 'What if an immersion heater is switched off at t = 5 min while heating a metal block, yet the thermometer keeps rising until t = 5.5 min? Which temperature should be used to find c?',
+        a_en: 'Use the <span class="kw">maximum temperature reached</span> (at t = 5.5 min)! The heater coil is hotter than the block and <span class="kw">heat continues conducting</span> into the block until <span class="kw">thermal equilibrium</span> is established <span class="past-ref">DSE 2015</span>.',
+        q_zh: '假設在 t = 5 分鐘關掉加熱金屬塊的浸沒式電熱器，但溫度計讀數繼續上升至 t = 5.5 分鐘才達最高點，計算 c 時應採用哪個溫度？',
+        a_zh: '應採用<span class="kw">達到的最高溫度</span>（t = 5.5 分鐘）！電熱器發熱線溫度高於金屬塊，<span class="kw">熱量繼續傳導</span>至金屬塊直至達致<span class="kw">熱平衡</span> <span class="past-ref">DSE 2015</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<line x1="34" y1="18" x2="34" y2="105" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="34" y1="105" x2="198" y2="105" stroke="#334155" stroke-width="1.5"/>' +
+          '<text x="14" y="24" font-size="9" font-weight="bold" fill="#0f172a">T</text>' +
+          '<text x="184" y="118" font-size="9" font-weight="bold" fill="#0f172a">t</text>' +
+          '<path d="M38,94 L126,42 Q146,31 162,33 L192,42" fill="none" stroke="#0284c7" stroke-width="2.3"/>' +
+          '<line x1="126" y1="22" x2="126" y2="105" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>' +
+          '<text x="122" y="116" text-anchor="end" font-size="8" fill="#475569">Heater OFF</text>' +
+          '<circle cx="152" cy="32" r="3.5" fill="#dc2626"/>' +
+          '<text x="155" y="24" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">T_max (Use this!)</text>' +
+          '</svg>'
+      },
+      {
+        q_en: 'What if equal masses of water (c = 4200) and oil (c = 2100) are heated by identical 100 W heaters for the same time? How do their temperature rises compare?',
+        a_en: 'Since Q = Pt is identical and &Delta;T = Q / (mc), oil has <span class="kw">half the specific heat capacity</span> of water, so oil experiences <span class="kw">twice the temperature rise (2&Delta;T)</span> <span class="past-ref">CEE 2006</span>.',
+        q_zh: '假設相同質量的水 (c = 4200) 與油 (c = 2100) 分別用相同的 100 W 電熱器加熱相同時間，兩者的溫升有何關係？',
+        a_zh: '由於吸收能量 Q = Pt 相同且 &Delta;T = Q / (mc)，油的<span class="kw">比熱容量只有水的一半</span>，因此油的<span class="kw">溫升是水的兩倍 (2&Delta;T)</span> <span class="past-ref">CEE 2006</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<rect x="26" y="44" width="66" height="58" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>' +
+          '<text x="59" y="68" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">Water (c)</text>' +
+          '<text x="59" y="83" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">+ΔT</text>' +
+          '<text x="59" y="116" text-anchor="middle" font-size="8.5" fill="#475569">Q = Pt</text>' +
+          '<rect x="126" y="44" width="66" height="58" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>' +
+          '<text x="159" y="68" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#854d0e">Oil (½c)</text>' +
+          '<text x="159" y="83" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">+2ΔT</text>' +
+          '<text x="159" y="116" text-anchor="middle" font-size="8.5" fill="#475569">Same Q = Pt</text>' +
+          '<text x="110" y="24" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">Equal Mass m, Equal Heat Q</text>' +
+          '</svg>'
+      },
+      {
+        q_en: 'What if a metal block is NOT insulated with cotton wool during an electrical heating experiment? Will the calculated c be larger or smaller than the true value?',
+        a_en: '<span class="kw">Larger than the true value!</span> <span class="kw">Heat loss to the surroundings</span> reduces the measured &Delta;T; since c<sub>exp</sub> = Pt / (m&Delta;T), a smaller &Delta;T produces an overestimated c <span class="past-ref">DSE 2015; CEE 2008</span>.',
+        q_zh: '假設在電熱法測量金屬比熱容量時沒有用棉花包裹隔熱，計算出來的 c 值會大於還是小於真實值？',
+        a_zh: '<span class="kw">大於真實值！</span><span class="kw">熱量散失至周圍環境</span>使實測溫升 &Delta;T 偏小；根據 c<sub>exp</sub> = Pt / (m&Delta;T)，分母 &Delta;T 變小會令算出的 c 偏大 <span class="past-ref">DSE 2015; CEE 2008</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<rect x="74" y="40" width="72" height="58" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>' +
+          '<text x="110" y="66" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff">Metal Block</text>' +
+          '<text x="110" y="80" text-anchor="middle" font-size="8.5" fill="#fef08a">ΔT smaller</text>' +
+          '<path d="M110,16 L110,36" stroke="#dc2626" stroke-width="2.5"/>' +
+          '<text x="110" y="13" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">Input Pt</text>' +
+          '<path d="M70,60 L34,48 M70,76 L34,88" stroke="#ea580c" stroke-width="1.8"/>' +
+          '<path d="M150,60 L186,48 M150,76 L186,88" stroke="#ea580c" stroke-width="1.8"/>' +
+          '<text x="36" y="42" font-size="8" font-weight="bold" fill="#ea580c">Heat Loss</text>' +
+          '<text x="184" y="42" text-anchor="end" font-size="8" font-weight="bold" fill="#ea580c">Heat Loss</text>' +
+          '<text x="110" y="116" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">c_exp = Pt / (m·ΔT↓) → c_exp &gt; c_true</text>' +
+          '</svg>'
+      }
+    ],
+    t3: [
+      {
+        q_en: 'What if crushed ice is added to warm cola instead of a single large ice cube of the exact same mass? How does cooling speed and final temperature compare?',
+        a_en: 'Crushed ice has a much <span class="kw">larger surface area</span> in contact with the drink, so it melts <span class="kw">faster</span> (cooling the drink sooner), while the <span class="kw">final equilibrium temperature</span> (assuming negligible heat gain) is <span class="kw">the same</span>.',
+        q_zh: '假設在溫熱汽水中加入碎冰，而非相同總質量的單塊大冰塊，冷卻速率及最終溫度有何不同？',
+        a_zh: '碎冰與汽水接觸的<span class="kw">總表面積大得多</span>，因此熔解<span class="kw">更快</span>（令汽水更快變冷）；若忽略環境吸熱，兩者的<span class="kw">最終熱平衡溫度相同</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<rect x="26" y="34" width="64" height="66" rx="4" fill="#e0f2fe" stroke="#0284c7"/>' +
+          '<rect x="42" y="48" width="32" height="32" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>' +
+          '<text x="58" y="114" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">1 Cube: Slower</text>' +
+          '<rect x="130" y="34" width="64" height="66" rx="4" fill="#e0f2fe" stroke="#0284c7"/>' +
+          '<rect x="138" y="44" width="13" height="13" fill="#ffffff" stroke="#0284c7"/>' +
+          '<rect x="156" y="48" width="13" height="13" fill="#ffffff" stroke="#0284c7"/>' +
+          '<rect x="172" y="43" width="13" height="13" fill="#ffffff" stroke="#0284c7"/>' +
+          '<rect x="142" y="64" width="13" height="13" fill="#ffffff" stroke="#0284c7"/>' +
+          '<rect x="163" y="66" width="13" height="13" fill="#ffffff" stroke="#0284c7"/>' +
+          '<text x="162" y="114" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">Crushed: Faster</text>' +
+          '<text x="110" y="21" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">Same Mass m → Same Final T_f</text>' +
+          '</svg>'
+      },
+      {
+        q_en: 'What if alcohol (volatile liquid) is rubbed onto your arm and a fan blows across it? Why does your skin feel intensely cold?',
+        a_en: 'Airflow sweeps away vapor, accelerating <span class="kw">evaporation</span> from the skin surface. Escaping high-KE molecules absorb <span class="kw">latent heat of vaporization</span> from your skin, lowering <span class="kw">average molecular kinetic energy</span> (<span class="kw">cooling effect</span>) <span class="past-ref">DSE 2023; CEE 2009</span>.',
+        q_zh: '假設在手臂塗上揮發性酒精並用風扇吹風，為何皮膚會感到非常冰涼？',
+        a_zh: '空氣流動帶走蒸氣，加快皮膚表面的<span class="kw">蒸發</span>；高動能分子逃逸時從皮膚吸收<span class="kw">汽化潛熱</span>，令餘下分子的<span class="kw">平均動能下降</span>（<span class="kw">致冷效應</span>） <span class="past-ref">DSE 2023; CEE 2009</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<rect x="20" y="84" width="180" height="24" rx="6" fill="#fed7aa" stroke="#ea580c"/>' +
+          '<text x="110" y="100" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9a3412">Skin (Heat Q absorbed → Cold!)</text>' +
+          '<rect x="30" y="75" width="160" height="9" fill="#38bdf8"/>' +
+          '<path d="M55,72 Q50,55 58,42 M95,72 Q90,55 98,42 M135,72 Q130,55 138,42 M170,72 Q165,55 173,42" fill="none" stroke="#0284c7" stroke-width="1.8"/>' +
+          '<path d="M22,30 L195,30" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3"/>' +
+          '<text x="110" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#16a34a">Wind / Airflow → Fast Evaporation</text>' +
+          '</svg>'
+      },
+      {
+        q_en: 'What if water is heated at 100°C with a 2000 W kettle instead of a 1000 W kettle? Does the boiling temperature rise above 100°C?',
+        a_en: '<span class="kw">No!</span> At standard atmospheric pressure, boiling still occurs at <span class="kw">constant 100°C</span>. Doubling the heater power simply <span class="kw">doubles the rate of vaporization</span> (dm/dt = P / l<sub>v</sub>), boiling the water dry in half the time.',
+        q_zh: '假設改用 2000 W 電熱水壺代替 1000 W 水壺把 100°C 的水煮沸，水的沸騰溫度會否升至高於 100°C？',
+        a_zh: '<span class="kw">不會！</span>在標準大氣壓強下，沸騰仍維持在<span class="kw">100°C 恆溫</span>。功率加倍只會令<span class="kw">汽化速率加倍</span> (dm/dt = P / l<sub>v</sub>)，使水在一半時間內全部汽化。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<line x1="34" y1="18" x2="34" y2="105" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="34" y1="105" x2="198" y2="105" stroke="#334155" stroke-width="1.5"/>' +
+          '<text x="12" y="42" font-size="8.5" font-weight="bold" fill="#dc2626">100°C</text>' +
+          '<polyline points="38,95 72,38 122,38" fill="none" stroke="#dc2626" stroke-width="2.3"/>' +
+          '<polyline points="38,95 106,38 188,38" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>' +
+          '<text x="98" y="28" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">2000 W (½ time)</text>' +
+          '<text x="156" y="52" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0284c7">1000 W</text>' +
+          '<text x="116" y="118" text-anchor="middle" font-size="8.5" fill="#0f172a">Boiling plateau remains 100°C</text>' +
+          '</svg>'
+      }
+    ],
+    t4: [
+      {
+        q_en: 'What if ice is wrapped in copper wire gauze at the bottom of a boiling tube of water, and the top of the water is heated with a Bunsen flame? Why doesn\'t the ice melt quickly?',
+        a_en: '<span class="kw">Water is a poor conductor of heat</span>, and warm water at the top is <span class="kw">less dense</span> so it stays at the top without forming downward <span class="kw">convection currents</span> <span class="past-ref">DSE 2016; CEE 2007</span>.',
+        q_zh: '假設用銅絲網把冰塊壓在盛水試管底部，並在試管頂部用本生燈加熱水面，為何底部的冰塊不會很快熔解？',
+        a_zh: '<span class="kw">水是熱的不良導體</span>，而且頂部受熱的水<span class="kw">密度較低</span>而留在上方，無法形成向下的<span class="kw">對流</span>把熱傳至管底 <span class="past-ref">DSE 2016; CEE 2007</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<g transform="rotate(22 110 65)">' +
+          '<rect x="42" y="48" width="136" height="26" rx="12" fill="#e0f2fe" stroke="#475569" stroke-width="1.5"/>' +
+          '<rect x="48" y="52" width="20" height="18" rx="3" fill="#ffffff" stroke="#0284c7"/>' +
+          '<line x1="70" y1="50" x2="70" y2="72" stroke="#b45309" stroke-width="2" stroke-dasharray="2,2"/>' +
+          '<rect x="132" y="50" width="42" height="22" rx="8" fill="#fca5a5"/>' +
+          '</g>' +
+          '<path d="M168,36 Q175,20 182,36" fill="#f97316"/>' +
+          '<text x="175" y="16" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">Boiling (100°C)</text>' +
+          '<text x="58" y="96" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0284c7">Ice stays unmelted</text>' +
+          '<text x="115" y="118" text-anchor="middle" font-size="8.5" fill="#0f172a">Poor conduction + No downward convection</text>' +
+          '</svg>'
+      },
+      {
+        q_en: 'What if an air conditioner is installed near the floor instead of near the ceiling? Why does the upper half of the room stay warm?',
+        a_en: 'Cold air blown out near the floor is <span class="kw">denser</span> and stays near the bottom, failing to set up a room-wide <span class="kw">convection current</span> where warm air rises and cold air sinks <span class="past-ref">DSE 2016; CEE 2001</span>.',
+        q_zh: '假設冷氣機安裝在近地板處而非近天花板處，為何房間上半部仍保持悶熱？',
+        a_zh: '在地板附近吹出的冷空氣<span class="kw">密度較高</span>並停留在低處，無法建立讓暖空氣上升、冷空氣下沉的整室<span class="kw">對流循環 (convection current)</span> <span class="past-ref">DSE 2016; CEE 2001</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<rect x="24" y="20" width="172" height="86" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>' +
+          '<rect x="24" y="20" width="172" height="42" fill="#fee2e2" opacity="0.65"/>' +
+          '<rect x="24" y="62" width="172" height="44" fill="#bae6fd" opacity="0.7"/>' +
+          '<rect x="28" y="82" width="34" height="18" rx="2" fill="#0284c7"/>' +
+          '<text x="45" y="94" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">AC Low</text>' +
+          '<text x="115" y="44" text-anchor="middle" font-size="9" font-weight="bold" fill="#dc2626">Warm Air Trapped (Less Dense)</text>' +
+          '<text x="125" y="88" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">Cold Air Stays Low (Denser)</text>' +
+          '<text x="110" y="120" text-anchor="middle" font-size="8.5" fill="#0f172a">No full-room convection cycle!</text>' +
+          '</svg>'
+      },
+      {
+        q_en: 'What if two identical metal cans—one painted dull black and one polished silvery—are filled with 25°C water and placed under bright sunlight? Which warms up faster?',
+        a_en: 'The <span class="kw">dull black can</span> warms up much faster because <span class="kw">dull black surfaces</span> are <span class="kw">good absorbers of infra-red radiation</span>, whereas <span class="kw">shiny silvery surfaces</span> reflect most radiation <span class="past-ref">DSE 2021; CEE 2001</span>.',
+        q_zh: '假設兩個相同的金屬罐（一個塗上暗黑色，另一個光亮銀色）盛載 25°C 水並置於陽光下，哪一個升溫較快？',
+        a_zh: '<span class="kw">暗黑色金屬罐</span>升溫快得多，因為<span class="kw">暗黑色表面</span>是<span class="kw">紅外線輻射的良好吸收體</span>，而<span class="kw">光亮銀色表面</span>會反射大部分輻射 <span class="past-ref">DSE 2021; CEE 2001</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<circle cx="110" cy="18" r="10" fill="#facc15" stroke="#ea580c"/>' +
+          '<path d="M98,27 L68,48 M122,27 L152,48" stroke="#f59e0b" stroke-width="2"/>' +
+          '<rect x="44" y="50" width="42" height="52" rx="4" fill="#1e293b"/>' +
+          '<text x="65" y="75" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">Dull</text>' +
+          '<text x="65" y="87" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fca5a5">Black</text>' +
+          '<text x="65" y="116" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">Absorbs IR ↑↑</text>' +
+          '<rect x="134" y="50" width="42" height="52" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>' +
+          '<text x="155" y="75" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#334155">Shiny</text>' +
+          '<text x="155" y="87" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#334155">Silver</text>' +
+          '<path d="M178,56 L198,42" stroke="#0284c7" stroke-width="1.8"/>' +
+          '<text x="155" y="116" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0284c7">Reflects IR</text>' +
+          '</svg>'
+      }
+    ],
+    t5: [
+      {
+        q_en: 'What if an air bubble rises from the bottom of a deep lake (high pressure) to the surface (1 atm) at constant temperature? How does its volume change?',
+        a_en: 'As water depth decreases, external water pressure decreases. By <span class="kw">Boyle\'s law (p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>)</span> at constant temperature, the bubble\'s <span class="kw">volume expands</span> as it rises <span class="past-ref">DSE 2019; CEE 2003</span>.',
+        q_zh: '假設一個氣泡在恆溫下由深湖底部（高壓強）上升至水面（1 大氣壓強），其體積會如何變化？',
+        a_zh: '隨著水深減少，外部水壓下降；根據恆溫下的<span class="kw">玻意耳定律 (p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>)</span>，氣泡上升時其<span class="kw">體積會膨脹變大</span> <span class="past-ref">DSE 2019; CEE 2003</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/>' +
+          '<line x1="8" y1="22" x2="212" y2="22" stroke="#0284c7" stroke-width="2"/>' +
+          '<text x="18" y="16" font-size="8.5" font-weight="bold" fill="#0369a1">Surface (P_atm = 100 kPa)</text>' +
+          '<circle cx="110" cy="38" r="14" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>' +
+          '<text x="130" y="41" font-size="8.5" font-weight="bold" fill="#0f172a">V₂ larger</text>' +
+          '<circle cx="110" cy="70" r="9.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>' +
+          '<circle cx="110" cy="98" r="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>' +
+          '<text x="124" y="101" font-size="8.5" font-weight="bold" fill="#0f172a">V₁ small (High P)</text>' +
+          '<path d="M84,96 L84,40" stroke="#dc2626" stroke-width="1.8"/>' +
+          '<text x="78" y="70" text-anchor="end" font-size="8.5" font-weight="bold" fill="#dc2626">P↓ V↑</text>' +
+          '</svg>'
+      },
+      {
+        q_en: 'What if a student forgets the dead space volume V₀ in the rubber tube connecting a syringe to a Bourdon gauge, and plots p against 1/V_syringe? What happens to the graph?',
+        a_en: 'Because true gas volume is <span class="kw">V<sub>syringe</sub> + V<sub>0</sub></span>, the p vs 1/V<sub>syringe</sub> graph is <span class="kw">NOT a straight line passing through the origin</span> (it curves downward at high 1/V<sub>syringe</sub>) <span class="past-ref">DSE 2016; CEE 2003</span>.',
+        q_zh: '假設學生在針筒與波登管氣壓計實驗中忽略了膠管內的死空間體積 V₀，並繪畫 p 對 1/V_syringe 的圖像，圖像會呈現什麼形態？',
+        a_zh: '由於氣體真實總體積為 <span class="kw">V<sub>syringe</sub> + V<sub>0</sub></span>，p 對 1/V<sub>syringe</sub> 的圖像<span class="kw">並非通過原點的直線</span>（在高 1/V<sub>syringe</sub> 處會向下彎曲） <span class="past-ref">DSE 2016; CEE 2003</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<line x1="34" y1="18" x2="34" y2="105" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="34" y1="105" x2="198" y2="105" stroke="#334155" stroke-width="1.5"/>' +
+          '<text x="16" y="24" font-size="9" font-weight="bold" fill="#0f172a">p</text>' +
+          '<text x="150" y="118" font-size="8.5" font-weight="bold" fill="#0f172a">1 / V_syringe</text>' +
+          '<line x1="34" y1="105" x2="176" y2="20" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+          '<path d="M34,105 Q115,65 186,42" fill="none" stroke="#dc2626" stroke-width="2.3"/>' +
+          '<text x="132" y="28" font-size="8" fill="#64748b">Ideal (V₀=0)</text>' +
+          '<text x="148" y="64" font-size="8" font-weight="bold" fill="#dc2626">With V₀ &gt; 0</text>' +
+          '</svg>'
+      },
+      {
+        q_en: 'What if a fixed mass of ideal gas is compressed isothermally (constant T) to half its volume? Explain microscopically why the pressure doubles.',
+        a_en: 'At constant T, <span class="kw">average molecular speed</span> and <span class="kw">momentum change per collision</span> remain unchanged, but halving the volume <span class="kw">doubles the number density</span> and <span class="kw">doubles the collision frequency</span> per unit wall area <span class="past-ref">DSE 2026</span>.',
+        q_zh: '假設一定質量的理想氣體在恆溫下被壓縮至原來體積的一半，試從微觀角度解釋為何壓強加倍。',
+        a_zh: '在恆溫下，<span class="kw">分子平均速率</span>及<span class="kw">每次碰撞的動量變化</span>維持不變；但體積減半使<span class="kw">分子數密度加倍</span>，令單位器壁面積的<span class="kw">碰撞頻率加倍</span> <span class="past-ref">DSE 2026</span>。',
+        svg: '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="212" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>' +
+          '<rect x="18" y="34" width="76" height="62" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>' +
+          '<circle cx="35" cy="52" r="3" fill="#0369a1"/><circle cx="72" cy="48" r="3" fill="#0369a1"/>' +
+          '<circle cx="48" cy="82" r="3" fill="#0369a1"/><circle cx="80" cy="76" r="3" fill="#0369a1"/>' +
+          '<text x="56" y="112" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">V, P (Same v)</text>' +
+          '<rect x="132" y="34" width="38" height="62" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>' +
+          '<rect x="170" y="34" width="12" height="62" fill="#64748b"/>' +
+          '<circle cx="141" cy="46" r="3" fill="#dc2626"/><circle cx="160" cy="50" r="3" fill="#dc2626"/>' +
+          '<circle cx="144" cy="72" r="3" fill="#dc2626"/><circle cx="161" cy="84" r="3" fill="#dc2626"/>' +
+          '<path d="M196,65 L184,65" stroke="#dc2626" stroke-width="2"/>' +
+          '<text x="158" y="112" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">½V → 2× Collisions → 2P</text>' +
+          '<text x="110" y="21" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">Isothermal Compression (Constant T)</text>' +
+          '</svg>'
+      }
+    ]
+  };
+
+  function renderExtraWhatIfs(topicId) {
+    const container = document.getElementById(topicId + '_extra_whatifs');
+    if (!container) return;
+    const list = topicWhatIfData[topicId];
+    const t = i18n[lang];
+
+    const openStates = [];
+    list.forEach(function(_, idx) {
+      const oldAns = document.getElementById(topicId + '_wi_ans_' + idx);
+      openStates.push(oldAns && oldAns.style.display === 'block');
+    });
+
+    let html = '<h3>' + t.extra_wi_heading + '</h3><div class="wi-q-list">';
+    list.forEach(function(item, idx) {
+      const qTxt = lang === 'en' ? item.q_en : item.q_zh;
+      const aTxt = lang === 'en' ? item.a_en : item.a_zh;
+      const ansId = topicId + '_wi_ans_' + idx;
+      const btnId = topicId + '_wi_btn_' + idx;
+      const isOpen = openStates[idx];
+      html += '<div class="wi-q-card">' +
+        '<div class="wi-q-body">' +
+          '<p class="wi-q-prompt">What-If ' + (idx + 1) + ': ' + qTxt + ' <button type="button" class="btn-lang-mini" onclick="window.switchLanguage()" title="Switch Chi / Eng">Chi / Eng</button></p>' +
+          '<div class="wi-action-row">' +
+            '<button type="button" class="btn-mini" id="' + btnId + '" data-target="' + ansId + '">' + (isOpen ? t.btn_hide_ans : t.btn_show_ans) + '</button>' +
+          '</div>' +
+          '<div class="wi-q-ans" id="' + ansId + '" style="display:' + (isOpen ? 'block' : 'none') + ';">' + aTxt + '</div>' +
+        '</div>' +
+        '<div class="wi-q-svg">' + item.svg + '</div>' +
+      '</div>';
+    });
+    html += '</div>';
+    container.innerHTML = html;
+
+    list.forEach(function(_, idx) {
+      const btn = document.getElementById(topicId + '_wi_btn_' + idx);
+      const ans = document.getElementById(topicId + '_wi_ans_' + idx);
+      if (btn && ans) {
+        btn.addEventListener('click', function() {
+          const isHidden = ans.style.display === '' || ans.style.display === 'none';
+          ans.style.display = isHidden ? 'block' : 'none';
+          btn.textContent = isHidden ? i18n[lang].btn_hide_ans : i18n[lang].btn_show_ans;
+        });
+      }
+    });
+  }
+
+  function renderAllExtraWhatIfs() {
+    ['t1', 't2', 't3', 't4', 't5'].forEach(renderExtraWhatIfs);
+  }
+
+  function applyStaticLang() {
+    const t = i18n[lang];
+    document.getElementById('hdr_title').innerHTML = t.hdr_title;
+    document.getElementById('hdr_sub').innerHTML = t.hdr_sub;
+    document.getElementById('lang_toggle_btn').innerHTML = t.lang_btn;
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById('tab_btn_' + i).innerHTML = t.tabs[i - 1];
+    }
+    document.getElementById('t1_concept_card').innerHTML = t.t1_concept;
+    document.getElementById('t1_sim_title').innerHTML = t.t1_sim_title;
+    document.getElementById('t1_lbl_type').innerHTML = t.t1_lbl_type;
+    document.getElementById('t1_opt_res').textContent = t.t1_opt_res;
+    document.getElementById('t1_opt_tc').textContent = t.t1_opt_tc;
+    document.getElementById('t1_opt_liq').textContent = t.t1_opt_liq;
+    document.getElementById('t1_lbl_x0').innerHTML = t.t1_lbl_x0;
+    document.getElementById('t1_lbl_x100').innerHTML = t.t1_lbl_x100;
+    document.getElementById('t1_lbl_x').innerHTML = t.t1_lbl_x;
+
+    document.getElementById('t2_concept_card').innerHTML = t.t2_concept;
+    document.getElementById('t2_sim_title').innerHTML = t.t2_sim_title;
+    document.getElementById('t2_lbl_m1').innerHTML = t.t2_lbl_m1;
+    document.getElementById('t2_lbl_c1').innerHTML = t.t2_lbl_c1;
+    document.getElementById('t2_lbl_T1').innerHTML = t.t2_lbl_T1;
+    document.getElementById('t2_lbl_m2').innerHTML = t.t2_lbl_m2;
+    document.getElementById('t2_lbl_loss').innerHTML = t.t2_lbl_loss;
+
+    document.getElementById('t3_concept_card').innerHTML = t.t3_concept;
+    document.getElementById('t3_sim_title').innerHTML = t.t3_sim_title;
+    document.getElementById('t3_lbl_mice').innerHTML = t.t3_lbl_mice;
+    document.getElementById('t3_lbl_mw').innerHTML = t.t3_lbl_mw;
+    document.getElementById('t3_lbl_Tw').innerHTML = t.t3_lbl_Tw;
+
+    document.getElementById('t4_concept_card').innerHTML = t.t4_concept;
+    document.getElementById('t4_sim_title').innerHTML = t.t4_sim_title;
+    document.getElementById('t4_lbl_lid').innerHTML = t.t4_lbl_lid;
+    document.getElementById('t4_opt_none').textContent = t.t4_opt_none;
+    document.getElementById('t4_opt_lid').textContent = t.t4_opt_lid;
+    document.getElementById('t4_lbl_surf').innerHTML = t.t4_lbl_surf;
+    document.getElementById('t4_opt_black').textContent = t.t4_opt_black;
+    document.getElementById('t4_opt_paper').textContent = t.t4_opt_paper;
+    document.getElementById('t4_opt_foil').textContent = t.t4_opt_foil;
+    document.getElementById('t4_lbl_wall').innerHTML = t.t4_lbl_wall;
+    document.getElementById('t4_opt_thin').textContent = t.t4_opt_thin;
+    document.getElementById('t4_opt_double').textContent = t.t4_opt_double;
+
+    document.getElementById('t5_concept_card').innerHTML = t.t5_concept;
+    document.getElementById('t5_sim_title').innerHTML = t.t5_sim_title;
+    document.getElementById('t5_lbl_gas').innerHTML = t.t5_lbl_gas;
+    document.getElementById('t5_opt_he').textContent = t.t5_opt_he;
+    document.getElementById('t5_opt_n2').textContent = t.t5_opt_n2;
+    document.getElementById('t5_opt_o2').textContent = t.t5_opt_o2;
+    document.getElementById('t5_lbl_n').innerHTML = t.t5_lbl_n;
+    document.getElementById('t5_lbl_T').innerHTML = t.t5_lbl_T;
+    document.getElementById('t5_lbl_V').innerHTML = t.t5_lbl_V;
+
+    document.getElementById('drill_title').innerHTML = t.drill_title;
+    document.getElementById('drill_btn_prev').innerHTML = t.drill_btn_prev;
+    document.getElementById('drill_btn_show').innerHTML = t.drill_btn_show;
+    document.getElementById('drill_btn_next').innerHTML = t.drill_btn_next;
+    const isOpen = document.getElementById('all_traps_grid').classList.contains('open');
+    document.getElementById('drill_btn_toggle_all').innerHTML = isOpen ? t.drill_btn_all_close : t.drill_btn_all_open;
+
+    const filterSel = document.getElementById('drill_topic_filter');
+    for (let j = 0; j < filterSel.options.length; j++) {
+      filterSel.options[j].textContent = t.filter_opts[j];
+    }
+    document.getElementById('footer_txt').innerHTML = t.footer_txt;
+  }
+
+  function svgT1(theta, x0, x100) {
+    const clamped = Math.max(-20, Math.min(130, theta));
+    const py = 96 - ((clamped - 0) / 100) * 62;
+    const isNegSlope = x100 < x0;
+    const lineCoords = isNegSlope ? 'x1="34" y1="34" x2="152" y2="96"' : 'x1="34" y1="96" x2="152" y2="34"';
+    const px = 34 + (clamped / 100) * 118;
+    const dotY = isNegSlope ? (34 + (clamped / 100) * 62) : py;
+    return '<svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="4" y="4" width="172" height="112" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
+      '<line x1="34" y1="18" x2="34" y2="100" stroke="#334155" stroke-width="1.5"/>' +
+      '<line x1="26" y1="96" x2="164" y2="96" stroke="#334155" stroke-width="1.5"/>' +
+      '<text x="14" y="24" font-size="9" font-weight="bold" fill="#0f172a">X</text>' +
+      '<text x="155" y="111" font-size="9" font-weight="bold" fill="#0f172a">θ</text>' +
+      '<line ' + lineCoords + ' stroke="#0284c7" stroke-width="2.2"/>' +
+      '<circle cx="34" cy="' + (isNegSlope ? 34 : 96) + '" r="3" fill="#0284c7"/>' +
+      '<circle cx="152" cy="' + (isNegSlope ? 96 : 34) + '" r="3" fill="#0284c7"/>' +
+      '<text x="34" y="110" text-anchor="middle" font-size="8" fill="#475569">0°C</text>' +
+      '<text x="152" y="110" text-anchor="middle" font-size="8" fill="#475569">100°C</text>' +
+      '<circle cx="' + Math.max(24, Math.min(164, px)).toFixed(1) + '" cy="' + Math.max(18, Math.min(104, dotY)).toFixed(1) + '" r="4.5" fill="#dc2626"/>' +
+      '<text x="95" y="16" text-anchor="middle" font-size="9" font-weight="bold" fill="#dc2626">θ = ' + theta.toFixed(1) + '°C</text>' +
+      '</svg>';
+  }
+
+  function updateT1() {
+    const type = document.getElementById('t1_type').value;
+    const x0 = parseFloat(document.getElementById('t1_x0').value);
+    const x100 = parseFloat(document.getElementById('t1_x100').value);
+    const x = parseFloat(document.getElementById('t1_x').value);
+    const unit = type === 'res' ? '&Omega;' : (type === 'tc' ? 'mV' : 'cm');
+
+    document.getElementById('t1_x0_val').innerHTML = x0.toFixed(1) + ' ' + unit;
+    document.getElementById('t1_x100_val').innerHTML = x100.toFixed(1) + ' ' + unit;
+    document.getElementById('t1_x_val').innerHTML = x.toFixed(1) + ' ' + unit;
+
+    const out = document.getElementById('t1_out');
+    const wi = document.getElementById('t1_whatif');
+
+    if (Math.abs(x100 - x0) < 0.1) {
+      out.innerHTML = lang === 'en'
+        ? '<div class="metric">Invalid Calibration: X<sub>100</sub> cannot equal X<sub>0</sub>!</div>'
+        : '<div class="metric">無效校準：X<sub>100</sub> 不能等於 X<sub>0</sub>！</div>';
+      wi.innerHTML = '';
+      return;
+    }
+    const theta = ((x - x0) / (x100 - x0)) * 100;
+    const kelvin = theta + 273.15;
+    out.innerHTML = lang === 'en'
+      ? '<div class="metric">Calculated Temperature: &theta; = ' + theta.toFixed(2) + '&deg;C (' + kelvin.toFixed(2) + ' K)</div>' +
+        '<div>Formula: &theta; = [(' + x.toFixed(1) + ' &minus; ' + x0.toFixed(1) + ') / (' + x100.toFixed(1) + ' &minus; ' + x0.toFixed(1) + ')] &times; 100&deg;C</div>'
+      : '<div class="metric">計算溫度：&theta; = ' + theta.toFixed(2) + '&deg;C (' + kelvin.toFixed(2) + ' K)</div>' +
+        '<div>公式：&theta; = [(' + x.toFixed(1) + ' &minus; ' + x0.toFixed(1) + ') / (' + x100.toFixed(1) + ' &minus; ' + x0.toFixed(1) + ')] &times; 100&deg;C</div>';
+
+    let explanation = '';
+    if (lang === 'en') {
+      if (theta < -273.15) {
+        explanation = 'Impossible physical temperature! Temperature cannot drop below <span class="kw">absolute zero (&minus;273.15&deg;C / 0 K)</span> where molecules possess <span class="kw">minimum internal energy</span>.';
+      } else if (theta > 100) {
+        explanation = 'Extrapolating above 100&deg;C assumes the <span class="kw">thermometric property</span> continues varying <span class="kw">linearly</span> with temperature. For a <span class="kw">liquid-in-glass thermometer</span>, exceeding its <span class="kw">upper measuring range</span> risks boiling the liquid and breaking the glass.';
+      } else if (x100 < x0) {
+        explanation = 'Negative slope (<span class="kw">X<sub>100</sub> &lt; X<sub>0</sub></span>): Typical of a <span class="kw">thermistor</span> whose <span class="kw">resistance decreases</span> as temperature rises. Linear interpolation still works over narrow ranges, though thermistors are non-linear over wide ranges.';
+      } else {
+        explanation = 'What if the thermometer bulb has a <span class="kw">large heat capacity</span>? Immersing it into a small sample absorbs significant heat, lowering the measured temperature before <span class="kw">thermal equilibrium</span> is reached.';
+      }
+      wi.innerHTML = '<div class="whatif-text"><div class="whatif-header-row"><span class="whatif-title">What-If Analysis:</span><button type="button" class="btn-lang-mini" onclick="window.switchLanguage()">Chi / Eng</button></div>' + explanation + '</div>' +
+        '<div class="whatif-svg-wrap">' + svgT1(theta, x0, x100) + '</div>';
+    } else {
+      if (theta < -273.15) {
+        explanation = '物理上不可能達到的溫度！溫度不能低於<span class="kw">絕對零度 (&minus;273.15&deg;C / 0 K)</span>，此時分子已具有<span class="kw">最小內能 (minimum internal energy)</span>。';
+      } else if (theta > 100) {
+        explanation = '外推至高於 100&deg;C 假設該<span class="kw">測溫性質</span>仍隨溫度作<span class="kw">線性變化</span>。若使用<span class="kw">玻管液體溫度計</span>，超過其<span class="kw">量度上限 (upper measuring range)</span> 會導致液體沸騰及玻璃管爆裂。';
+      } else if (x100 < x0) {
+        explanation = '負斜率 (<span class="kw">X<sub>100</sub> &lt; X<sub>0</sub></span>)：常見於<span class="kw">熱敏電阻 (thermistor)</span>，其<span class="kw">電阻隨溫度升高而下降</span>。在窄溫度範圍內可用線性內插法估算，但大範圍內則呈非線性。';
+      } else {
+        explanation = '假設溫度計玻璃泡的<span class="kw">熱容量 (heat capacity) 較大</span>：將其浸入少量液體時會吸收可觀熱量，使達致<span class="kw">熱平衡</span>後的量度溫度偏低。';
+      }
+      wi.innerHTML = '<div class="whatif-text"><div class="whatif-header-row"><span class="whatif-title">假設情境解析 (What-If Analysis)：</span><button type="button" class="btn-lang-mini" onclick="window.switchLanguage()">Chi / Eng</button></div>' + explanation + '</div>' +
+        '<div class="whatif-svg-wrap">' + svgT1(theta, x0, x100) + '</div>';
+    }
+  }
+
+  function svgT2(T1, Tf_actual, loss) {
+    const bubbles = T1 > 100
+      ? '<circle cx="80" cy="64" r="3" fill="#ffffff" stroke="#0284c7"/><circle cx="96" cy="54" r="3.5" fill="#ffffff" stroke="#0284c7"/><text x="90" y="34" text-anchor="middle" font-size="8" font-weight="bold" fill="#dc2626">Steam bubbles!</text>'
+      : '';
+    const lossArrows = loss > 0
+      ? '<path d="M132,65 L164,55 M132,82 L164,92" stroke="#ea580c" stroke-width="2"/><text x="150" y="48" text-anchor="middle" font-size="8" font-weight="bold" fill="#ea580c">Loss ' + Math.round(loss * 100) + '%</text>'
+      : '';
+    return '<svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="4" y="4" width="172" height="112" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
+      '<rect x="46" y="40" width="84" height="66" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>' +
+      '<rect x="74" y="74" width="28" height="24" rx="3" fill="#dc2626"/>' +
+      '<text x="88" y="89" text-anchor="middle" font-size="8" font-weight="bold" fill="#ffffff">' + T1 + '°C</text>' +
+      '<path d="M74,80 Q58,76 58,64 M102,80 Q118,76 118,64" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>' +
+      bubbles + lossArrows +
+      '<text x="88" y="114" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">Tf = ' + Tf_actual.toFixed(1) + '°C</text>' +
+      '</svg>';
+  }
+
+  function updateT2() {
+    const m1 = parseFloat(document.getElementById('t2_m1').value);
+    const c1 = parseFloat(document.getElementById('t2_c1').value);
+    const T1 = parseFloat(document.getElementById('t2_T1').value);
+    const m2 = parseFloat(document.getElementById('t2_m2').value);
+    const loss = parseFloat(document.getElementById('t2_loss').value) / 100;
+    const c2 = 4200, T2 = 20;
+
+    document.getElementById('t2_m1_val').textContent = m1.toFixed(2) + ' kg';
+    document.getElementById('t2_c1_val').textContent = c1 + ' J/kg°C';
+    document.getElementById('t2_T1_val').textContent = T1 + '°C';
+    document.getElementById('t2_m2_val').textContent = m2.toFixed(2) + ' kg';
+    document.getElementById('t2_loss_val').textContent = Math.round(loss * 100) + '%';
+
+    const eff = 1 - loss;
+    const Tf_ideal = (m1 * c1 * T1 + m2 * c2 * T2) / (m1 * c1 + m2 * c2);
+    const Tf_actual = (eff * m1 * c1 * T1 + m2 * c2 * T2) / (eff * m1 * c1 + m2 * c2);
+
+    document.getElementById('t2_out').innerHTML = lang === 'en'
+      ? '<div class="metric">Final Equilibrium Temp: T<sub>f</sub> = ' + Tf_actual.toFixed(2) + '&deg;C ' + (loss > 0 ? '(Ideal: ' + Tf_ideal.toFixed(2) + '&deg;C)' : '') + '</div>' +
+        '<div>Heat Capacity of Metal (C = mc): ' + (m1 * c1).toFixed(1) + ' J/&deg;C &nbsp;|&nbsp; Water: ' + (m2 * c2).toFixed(1) + ' J/&deg;C</div>'
+      : '<div class="metric">最終熱平衡溫度：T<sub>f</sub> = ' + Tf_actual.toFixed(2) + '&deg;C ' + (loss > 0 ? '（無熱散失理想值：' + Tf_ideal.toFixed(2) + '&deg;C）' : '') + '</div>' +
+        '<div>金屬熱容量 (C = mc)：' + (m1 * c1).toFixed(1) + ' J/&deg;C &nbsp;|&nbsp; 水熱容量：' + (m2 * c2).toFixed(1) + ' J/&deg;C</div>';
+
+    let msg = '';
+    if (lang === 'en') {
+      if (loss > 0) {
+        msg = 'Because <span class="kw">' + Math.round(loss * 100) + '% of heat is lost to the surroundings</span> (and <span class="kw">local boiling/evaporation</span> upon immersion), the measured T<sub>f</sub> drops to ' + Tf_actual.toFixed(2) + '&deg;C. If a student calculates initial T<sub>1</sub> assuming <span class="kw">no heat loss</span>, their calculated T<sub>1</sub> will be <span class="kw">lower than the actual initial temperature</span> <span class="past-ref">DSE 2023</span>.';
+      } else if (T1 > 100) {
+        msg = 'Since T<sub>1</sub> = ' + T1 + '&deg;C &gt; 100&deg;C, water in immediate contact with the metal <span class="kw">boils locally</span>, forming <span class="kw">steam bubbles</span> that rise and <span class="kw">condense into white mist</span> above the cup <span class="past-ref">DSE 2023</span>.';
+      } else {
+        msg = 'Notice water has a much larger <span class="kw">heat capacity</span> (' + (m2 * c2).toFixed(0) + ' J/&deg;C) than the metal (' + (m1 * c1).toFixed(0) + ' J/&deg;C), so T<sub>f</sub> stays much closer to 20&deg;C than to ' + T1 + '&deg;C.';
+      }
+      document.getElementById('t2_whatif').innerHTML = '<div class="whatif-text"><div class="whatif-header-row"><span class="whatif-title">What-If Analysis:</span><button type="button" class="btn-lang-mini" onclick="window.switchLanguage()">Chi / Eng</button></div>' + msg + '</div>' +
+        '<div class="whatif-svg-wrap">' + svgT2(T1, Tf_actual, loss) + '</div>';
+    } else {
+      if (loss > 0) {
+        msg = '由於有 <span class="kw">' + Math.round(loss * 100) + '% 熱量散失至周圍環境</span>（及浸入時的<span class="kw">局部沸騰與蒸發</span>），實測平衡溫度 T<sub>f</sub> 降至 ' + Tf_actual.toFixed(2) + '&deg;C。若學生假設<span class="kw">沒有熱散失</span>來反推金屬初溫 T<sub>1</sub>，算出的數值將會<span class="kw">低於實際初始溫度</span> <span class="past-ref">DSE 2023</span>。';
+      } else if (T1 > 100) {
+        msg = '由於金屬初溫 T<sub>1</sub> = ' + T1 + '&deg;C &gt; 100&deg;C，緊貼金屬表面的水會<span class="kw">局部沸騰 (boils locally)</span> 產生<span class="kw">水蒸氣氣泡</span>，上升遇冷空氣後<span class="kw">凝結成白色水霧</span> <span class="past-ref">DSE 2023</span>。';
+      } else {
+        msg = '留意水的<span class="kw">熱容量</span> (' + (m2 * c2).toFixed(0) + ' J/&deg;C) 遠大於金屬 (' + (m1 * c1).toFixed(0) + ' J/&deg;C)，因此最終平衡溫度 T<sub>f</sub> 遠較接近 20&deg;C 而非 ' + T1 + '&deg;C。';
+      }
+      document.getElementById('t2_whatif').innerHTML = '<div class="whatif-text"><div class="whatif-header-row"><span class="whatif-title">假設情境解析 (What-If Analysis)：</span><button type="button" class="btn-lang-mini" onclick="window.switchLanguage()">Chi / Eng</button></div>' + msg + '</div>' +
+        '<div class="whatif-svg-wrap">' + svgT2(T1, Tf_actual, loss) + '</div>';
+    }
+  }
+
+  function svgT3(isPartial, Tf) {
+    if (isPartial) {
+      return '<svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="172" height="112" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
+        '<rect x="45" y="32" width="90" height="68" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>' +
+        '<rect x="64" y="38" width="22" height="18" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>' +
+        '<rect x="94" y="40" width="18" height="15" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>' +
+        '<text x="90" y="75" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">Ice + Water</text>' +
+        '<text x="90" y="90" text-anchor="middle" font-size="10" font-weight="bold" fill="#dc2626">T_f = 0.0°C</text>' +
+        '<text x="90" y="112" text-anchor="middle" font-size="8" fill="#475569">Thermal Equilibrium at 0°C</text>' +
+        '</svg>';
+    }
+    return '<svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="4" y="4" width="172" height="112" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
+      '<rect x="45" y="32" width="90" height="68" rx="4" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5"/>' +
+      '<text x="90" y="62" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">All Melted!</text>' +
+      '<text x="90" y="80" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#16a34a">T_f = ' + Tf.toFixed(1) + '°C</text>' +
+      '<text x="90" y="112" text-anchor="middle" font-size="8" fill="#475569">PE↑ then Average KE↑</text>' +
+      '</svg>';
+  }
+
+  function updateT3() {
+    const mice = parseFloat(document.getElementById('t3_mice').value) / 1000;
+    const mw = parseFloat(document.getElementById('t3_mw').value) / 1000;
+    const Tw = parseFloat(document.getElementById('t3_Tw').value);
+    const lf = 334000, cw = 4200;
+
+    document.getElementById('t3_mice_val').textContent = Math.round(mice * 1000) + ' g';
+    document.getElementById('t3_mw_val').textContent = Math.round(mw * 1000) + ' g';
+    document.getElementById('t3_Tw_val').textContent = Tw + '°C';
+
+    const Q_melt_all = mice * lf;
+    const Q_avail = mw * cw * Tw;
+
+    let Tf = 0, status = '', wi = '';
+    const isPartial = Q_avail < Q_melt_all;
+    if (isPartial) {
+      Tf = 0;
+      const melted = Q_avail / lf;
+      const remain = mice - melted;
+      if (lang === 'en') {
+        status = '<span style="color:#dc2626;">Partial Melting!</span> Final Temp = 0.0&deg;C | Unmelted Ice = ' + (remain * 1000).toFixed(1) + ' g';
+        wi = 'Warm water cooling to 0&deg;C only releases <b>' + (Q_avail / 1000).toFixed(1) + ' kJ</b>, which is less than the <b>' + (Q_melt_all / 1000).toFixed(1) + ' kJ</b> needed to melt all ice. Thus <span class="kw">ice and water coexist in thermal equilibrium at 0&deg;C</span> <span class="past-ref">DSE 2012</span>.';
+      } else {
+        status = '<span style="color:#dc2626;">部分熔解！</span> 最終溫度 = 0.0&deg;C | 未熔解冰塊 = ' + (remain * 1000).toFixed(1) + ' g';
+        wi = '溫水冷卻至 0&deg;C 僅釋放 <b>' + (Q_avail / 1000).toFixed(1) + ' kJ</b> 熱量，少於完全熔解所有冰塊所需的 <b>' + (Q_melt_all / 1000).toFixed(1) + ' kJ</b>。因此<span class="kw">冰與水在 0&deg;C 達致熱平衡共存</span> <span class="past-ref">DSE 2012</span>。';
+      }
+    } else {
+      Tf = (Q_avail - Q_melt_all) / ((mice + mw) * cw);
+      if (lang === 'en') {
+        status = '<span style="color:#16a34a;">All Ice Melts!</span> Final Temp T<sub>f</sub> = ' + Tf.toFixed(2) + '&deg;C';
+        wi = 'All ice absorbs <span class="kw">latent heat of fusion</span> (' + (Q_melt_all / 1000).toFixed(1) + ' kJ) to become 0&deg;C water, increasing <span class="kw">molecular potential energy</span>, then warms up to <b>' + Tf.toFixed(2) + '&deg;C</b> as <span class="kw">average molecular kinetic energy</span> rises <span class="past-ref">DSE 2021</span>.';
+      } else {
+        status = '<span style="color:#16a34a;">冰塊完全熔解！</span> 最終溫度 T<sub>f</sub> = ' + Tf.toFixed(2) + '&deg;C';
+        wi = '所有冰塊先吸收<span class="kw">熔解潛熱</span> (' + (Q_melt_all / 1000).toFixed(1) + ' kJ) 變成 0&deg;C 水（<span class="kw">分子勢能增加</span>），隨後升溫至 <b>' + Tf.toFixed(2) + '&deg;C</b>（<span class="kw">平均分子動能增加</span>） <span class="past-ref">DSE 2021</span>。';
+      }
+    }
+
+    document.getElementById('t3_out').innerHTML = lang === 'en'
+      ? '<div class="metric">' + status + '</div><div>Energy to melt all ice: ' + (Q_melt_all / 1000).toFixed(1) + ' kJ &nbsp;|&nbsp; Max heat from water cooling to 0&deg;C: ' + (Q_avail / 1000).toFixed(1) + ' kJ</div>'
+      : '<div class="metric">' + status + '</div><div>完全熔解冰塊所需能量：' + (Q_melt_all / 1000).toFixed(1) + ' kJ &nbsp;|&nbsp; 溫水降至 0&deg;C 最多釋放熱量：' + (Q_avail / 1000).toFixed(1) + ' kJ</div>';
+    document.getElementById('t3_whatif').innerHTML = lang === 'en'
+      ? '<div class="whatif-text"><div class="whatif-header-row"><span class="whatif-title">What-If Analysis:</span><button type="button" class="btn-lang-mini" onclick="window.switchLanguage()">Chi / Eng</button></div>' + wi + '</div><div class="whatif-svg-wrap">' + svgT3(isPartial, Tf) + '</div>'
+      : '<div class="whatif-text"><div class="whatif-header-row"><span class="whatif-title">假設情境解析 (What-If Analysis)：</span><button type="button" class="btn-lang-mini" onclick="window.switchLanguage()">Chi / Eng</button></div>' + wi + '</div><div class="whatif-svg-wrap">' + svgT3(isPartial, Tf) + '</div>';
+
+    const canvas = document.getElementById('t3_canvas');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(45, 15); ctx.lineTo(45, 145); ctx.lineTo(435, 145); ctx.stroke();
+    ctx.fillStyle = '#334155'; ctx.font = '12px sans-serif';
+    ctx.fillText(lang === 'en' ? 'Temp (°C)' : '溫度 (°C)', 8, 22);
+    ctx.fillText(lang === 'en' ? 'Time' : '時間', 405, 162);
+    ctx.fillText('0°C', 18, 128);
+
+    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(45, 124);
+    if (isPartial) {
+      const frac = Q_avail / Q_melt_all;
+      ctx.lineTo(45 + 320 * frac, 124);
+      ctx.stroke();
+      ctx.fillStyle = '#dc2626';
+      ctx.fillText(lang === 'en' ? 'Plateau stops at ' + (frac * 100).toFixed(0) + '% melted (0°C)' : '停留在 0°C 熔解平台（已熔 ' + (frac * 100).toFixed(0) + '%）', 75, 112);
+    } else {
+      ctx.lineTo(240, 124);
+      const yEnd = 124 - Math.min(95, Tf * 1.1);
+      ctx.lineTo(410, yEnd);
+      ctx.stroke();
+      ctx.fillStyle = '#0284c7';
+      ctx.fillText(lang === 'en' ? 'Latent heat plateau (0°C)' : '潛熱水平線 (0°C)', 80, 112);
+      ctx.fillText(lang === 'en' ? 'Final Tf = ' + Tf.toFixed(1) + '°C' : '最終溫度 Tf = ' + Tf.toFixed(1) + '°C', 290, yEnd - 8);
+    }
+  }
+
+  function svgT4(lid, surf, wall) {
+    const cupStroke = surf === 'black' ? '#0f172a' : (surf === 'foil' ? '#94a3b8' : '#b45309');
+    const cupW = wall === 'double' ? 5 : 2;
+    const lidEl = lid === 'lid'
+      ? '<rect x="54" y="34" width="72" height="7" rx="3" fill="#334155"/><text x="90" y="26" text-anchor="middle" font-size="8" font-weight="bold" fill="#16a34a">Lid blocks evap.</text>'
+      : '<path d="M76,34 Q72,22 78,14 M90,34 Q86,22 92,14 M104,34 Q100,22 106,14" fill="none" stroke="#0284c7" stroke-width="1.6"/>';
+    const irEl = surf === 'black'
+      ? '<path d="M126,56 L154,50 M126,74 L154,80" stroke="#dc2626" stroke-width="2"/><text x="150" y="44" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#dc2626">High IR</text>'
+      : (surf === 'foil'
+        ? '<text x="150" y="68" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#475569">Low IR</text>'
+        : '<path d="M126,65 L146,65" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="3,2"/>');
+    return '<svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="4" y="4" width="172" height="112" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
+      lidEl +
+      '<polygon points="60,41 120,41 112,98 68,98" fill="#fed7aa" stroke="' + cupStroke + '" stroke-width="' + cupW + '"/>' +
+      '<text x="90" y="73" text-anchor="middle" font-size="9" font-weight="bold" fill="#9a3412">90°C</text>' +
+      irEl +
+      '<text x="90" y="112" text-anchor="middle" font-size="8" fill="#334155">' + (wall === 'double' ? 'Double Wall' : 'Single Wall') + '</text>' +
+      '</svg>';
+  }
+
+  function updateT4() {
+    const lid = document.getElementById('t4_lid').value;
+    const surf = document.getElementById('t4_surf').value;
+    const wall = document.getElementById('t4_wall').value;
+
+    let k = 0.015;
+    if (lid === 'none') k += 0.045;
+    if (surf === 'black') k += 0.022;
+    else if (surf === 'paper') k += 0.012;
+    else k += 0.003;
+    if (wall === 'thin') k += 0.018;
+    else k += 0.004;
+
+    const T0 = 90, Tamb = 25;
+    const T10 = Tamb + (T0 - Tamb) * Math.exp(-k * 10);
+    const initRate = k * (T0 - Tamb);
+
+    document.getElementById('t4_out').innerHTML = lang === 'en'
+      ? '<div class="metric">Temp after 10 min (from 90&deg;C in 25&deg;C room): ' + T10.toFixed(1) + '&deg;C</div><div>Initial Cooling Rate: ' + initRate.toFixed(2) + ' &deg;C/min</div>'
+      : '<div class="metric">10 分鐘後水溫（由 90&deg;C 置於 25&deg;C 室溫）：' + T10.toFixed(1) + '&deg;C</div><div>初始冷卻速率：' + initRate.toFixed(2) + ' &deg;C/min</div>';
+
+    const reasons = [];
+    if (lang === 'en') {
+      if (lid === 'none') reasons.push('Without a lid, rapid <span class="kw">evaporation</span> removes <span class="kw">latent heat of vaporization</span> and <span class="kw">convection</span> carries warm air upward <span class="past-ref">DSE 2022</span>.');
+      else reasons.push('The <span class="kw">plastic lid</span> blocks <span class="kw">evaporation</span> and traps air above the water, suppressing <span class="kw">convection</span>.');
+      if (surf === 'foil') reasons.push('<span class="kw">Shiny aluminium foil</span> is a <span class="kw">poor emitter of infra-red radiation</span> <span class="past-ref">DSE 2022</span>.');
+      else if (surf === 'black') reasons.push('<span class="kw">Dull black surfaces</span> are <span class="kw">good emitters of infra-red radiation</span> <span class="past-ref">DSE 2021</span>.');
+      if (wall === 'double') reasons.push('<span class="kw">Trapped air</span> is a <span class="kw">poor conductor of heat</span> and suppresses convection <span class="past-ref">DSE 2017</span>.');
+      document.getElementById('t4_whatif').innerHTML = '<div class="whatif-text"><div class="whatif-header-row"><span class="whatif-title">What-If Analysis:</span><button type="button" class="btn-lang-mini" onclick="window.switchLanguage()">Chi / Eng</button></div>' + reasons.join(' ') + '</div><div class="whatif-svg-wrap">' + svgT4(lid, surf, wall) + '</div>';
+    } else {
+      if (lid === 'none') reasons.push('沒有杯蓋時，水面快速<span class="kw">蒸發</span>帶走<span class="kw">汽化潛熱</span>，且上方暖空氣藉<span class="kw">對流</span>上升帶走熱量 <span class="past-ref">DSE 2022</span>。');
+      else reasons.push('<span class="kw">塑膠杯蓋</span>有效阻擋<span class="kw">蒸發</span>並困住水面上方空氣，抑制<span class="kw">對流</span>散熱。');
+      if (surf === 'foil') reasons.push('<span class="kw">光亮鋁箔</span>是<span class="kw">紅外線輻射的不良發射體 (poor emitter)</span> <span class="past-ref">DSE 2022</span>。');
+      else if (surf === 'black') reasons.push('<span class="kw">暗黑色表面</span>是<span class="kw">紅外線輻射的良好發射體 (good emitter)</span> <span class="past-ref">DSE 2021</span>。');
+      if (wall === 'double') reasons.push('夾層內<span class="kw">困住的空氣 (trapped air)</span> 是<span class="kw">不良導熱體</span>並抑制對流 <span class="past-ref">DSE 2017</span>。');
+      document.getElementById('t4_whatif').innerHTML = '<div class="whatif-text"><div class="whatif-header-row"><span class="whatif-title">假設情境解析 (What-If Analysis)：</span><button type="button" class="btn-lang-mini" onclick="window.switchLanguage()">Chi / Eng</button></div>' + reasons.join(' ') + '</div><div class="whatif-svg-wrap">' + svgT4(lid, surf, wall) + '</div>';
+    }
+
+    const canvas = document.getElementById('t4_canvas');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(45, 15); ctx.lineTo(45, 145); ctx.lineTo(435, 145); ctx.stroke();
+    ctx.fillStyle = '#334155'; ctx.font = '12px sans-serif';
+    ctx.fillText('90°C', 10, 28);
+    ctx.fillText('25°C', 10, 140);
+    ctx.fillText(lang === 'en' ? 'Time (0 → 20 min)' : '時間 (0 → 20 分鐘)', 315, 162);
+
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(45, 136); ctx.lineTo(435, 136); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let t = 0; t <= 20; t += 0.5) {
+      const T = Tamb + (T0 - Tamb) * Math.exp(-k * t);
+      const x = 45 + (t / 20) * 380;
+      const y = 136 - ((T - 25) / 65) * 112;
+      if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  function svgT5(V_L, T, c_rms) {
+    const pistonX = 42 + ((V_L - 1.0) / 19.0) * 95;
+    const col = T > 550 ? '#dc2626' : (T > 320 ? '#d97706' : '#0284c7');
+    return '<svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="4" y="4" width="172" height="112" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>' +
+      '<path d="M150,32 L22,32 L22,88 L150,88" fill="none" stroke="#334155" stroke-width="2.5"/>' +
+      '<rect x="24" y="34" width="' + (pistonX - 24).toFixed(1) + '" height="52" fill="#e0f2fe" opacity="0.7"/>' +
+      '<rect x="' + pistonX.toFixed(1) + '" y="33" width="10" height="54" fill="#64748b"/>' +
+      '<rect x="' + (pistonX + 10).toFixed(1) + '" y="56" width="' + Math.max(8, 155 - pistonX).toFixed(1) + '" height="8" fill="#94a3b8"/>' +
+      '<circle cx="' + (28 + (pistonX - 28) * 0.35).toFixed(1) + '" cy="48" r="3.5" fill="' + col + '"/>' +
+      '<circle cx="' + (28 + (pistonX - 28) * 0.7).toFixed(1) + '" cy="72" r="3.5" fill="' + col + '"/>' +
+      '<circle cx="' + (28 + (pistonX - 28) * 0.5).toFixed(1) + '" cy="60" r="3.5" fill="' + col + '"/>' +
+      '<text x="90" y="106" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0f172a">c_rms = ' + c_rms.toFixed(0) + ' m/s</text>' +
+      '<text x="90" y="21" text-anchor="middle" font-size="8.5" font-weight="bold" fill="' + col + '">T = ' + T + ' K | V = ' + V_L.toFixed(1) + ' L</text>' +
+      '</svg>';
+  }
+
+  function updateT5() {
+    const M = parseFloat(document.getElementById('t5_gas').value);
+    const n = parseFloat(document.getElementById('t5_n').value);
+    const T = parseFloat(document.getElementById('t5_T').value);
+    const V_L = parseFloat(document.getElementById('t5_V').value);
+    const V = V_L * 1e-3;
+    const R = 8.31, kB = 1.38e-23;
+
+    document.getElementById('t5_n_val').textContent = n.toFixed(2) + ' mol';
+    document.getElementById('t5_T_val').textContent = T + ' K (' + (T - 273).toFixed(0) + '°C)';
+    document.getElementById('t5_V_val').textContent = V_L.toFixed(1) + ' L';
+
+    const P = (n * R * T) / V;
+    const c_rms = Math.sqrt((3 * R * T) / M);
+    const Ek_avg = 1.5 * kB * T;
+    const rho = (n * M) / V;
+
+    if (lang === 'en') {
+      document.getElementById('t5_out').innerHTML =
+        '<div class="metric">Gas Pressure: P = ' + (P / 1000).toFixed(1) + ' kPa (' + P.toExponential(2) + ' Pa)</div>' +
+        '<div>c<sub>rms</sub> = <b>' + c_rms.toFixed(0) + ' m s<sup>&minus;1</sup></b> &nbsp;|&nbsp; Avg Molecular E<sub>k</sub> = <b>' + Ek_avg.toExponential(2) + ' J</b> &nbsp;|&nbsp; Density &rho; = ' + rho.toFixed(2) + ' kg m<sup>&minus;3</sup></div>';
+      document.getElementById('t5_whatif').innerHTML =
+        '<div class="whatif-text"><div class="whatif-header-row"><span class="whatif-title">What-If Kinetic Theory Breakdown:</span><button type="button" class="btn-lang-mini" onclick="window.switchLanguage()">Chi / Eng</button></div>' +
+        '&bull; <b>Switch He &harr; O<sub>2</sub> at same T:</b> <span class="kw">Average molecular kinetic energy</span> (&frac32;kT) stays <b>identical</b>, but heavier O<sub>2</sub> moves slower (c<sub>rms</sub> &prop; 1/&radic;M) <span class="past-ref">DSE 2015</span>.<br>' +
+        '&bull; <b>Double T at constant V:</b> <span class="kw">Pressure doubles</span> (p &prop; T) because molecules move faster (&radic;2&times; speed), causing <span class="kw">more frequent collisions</span> with <span class="kw">greater momentum change per collision</span>.<br>' +
+        '&bull; <b>Double V at constant T:</b> <span class="kw">Pressure halves</span> (Boyle\'s law: p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>) because molecular speed stays constant while <span class="kw">collision frequency per unit area</span> halves.</div>' +
+        '<div class="whatif-svg-wrap">' + svgT5(V_L, T, c_rms) + '</div>';
+    } else {
+      document.getElementById('t5_out').innerHTML =
+        '<div class="metric">氣體壓強：P = ' + (P / 1000).toFixed(1) + ' kPa (' + P.toExponential(2) + ' Pa)</div>' +
+        '<div>方均根速率 c<sub>rms</sub> = <b>' + c_rms.toFixed(0) + ' m s<sup>&minus;1</sup></b> &nbsp;|&nbsp; 平均分子動能 E<sub>k</sub> = <b>' + Ek_avg.toExponential(2) + ' J</b> &nbsp;|&nbsp; 密度 &rho; = ' + rho.toFixed(2) + ' kg m<sup>&minus;3</sup></div>';
+      document.getElementById('t5_whatif').innerHTML =
+        '<div class="whatif-text"><div class="whatif-header-row"><span class="whatif-title">假設情境與分子運動論微觀解析：</span><button type="button" class="btn-lang-mini" onclick="window.switchLanguage()">Chi / Eng</button></div>' +
+        '&bull; <b>同溫下切換 He &harr; O<sub>2</sub>：</b><span class="kw">平均分子動能</span> (&frac32;kT) 保持<b>完全相同</b>，但摩爾質量較大的 O<sub>2</sub> 運動較慢 (c<sub>rms</sub> &prop; 1/&radic;M) <span class="past-ref">DSE 2015</span>。<br>' +
+        '&bull; <b>定容下將絕對溫度 T 加倍：</b><span class="kw">壓強加倍</span> (p &prop; T)，因為分子速率增至 &radic;2 倍，導致分子撞擊器壁的<span class="kw">碰撞頻率增加</span>，且<span class="kw">每次碰撞的動量變化增大</span>。<br>' +
+        '&bull; <b>定溫下將體積 V 加倍：</b><span class="kw">壓強減半</span>（玻意耳定律：p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>），因為分子速率不變，但<span class="kw">單位面積的碰撞頻率</span>減半。</div>' +
+        '<div class="whatif-svg-wrap">' + svgT5(V_L, T, c_rms) + '</div>';
+    }
+  }
+
+  /* 12 High-Yield 2000–2026 Exam Trap What-If Questions with SCG (Schematic Concept Graphic) SVG Diagrams */
+  const drills = [
+    {
+      topic: 't5',
+      year: 'DSE 2018; CEE 2007',
+      tag_en: 'Trap #1: Celsius vs Kelvin Ratio Trap',
+      tag_zh: '陷阱 #1：攝氏溫標與開氏溫標比例陷阱',
+      q_en: 'What if a sealed rigid cylinder of ideal gas is heated from 27°C to 327°C at constant volume? Does its pressure become (327/27) times as large?',
+      a_en: '<span class="kw">No!</span> You must convert to <span class="kw">Kelvin (T = &theta; + 273)</span> first before applying gas law ratios. T<sub>1</sub> = 27 + 273 = 300 K and T<sub>2</sub> = 327 + 273 = 600 K, so by the <span class="kw">pressure law (p &prop; T)</span>, pressure <span class="kw">doubles (2&times;)</span> <span class="past-ref">DSE 2018; CEE 2007</span>.',
+      q_zh: '假設一個密封剛性氣瓶內的理想氣體在定容下由 27°C 加熱至 327°C，其壓強是否會變為原來的 (327/27) 倍？',
+      a_zh: '<span class="kw">不是！</span>套用氣體定律比例前必須先轉換為<span class="kw">開氏溫標 Kelvin (T = &theta; + 273)</span>。T<sub>1</sub> = 300 K 而 T<sub>2</sub> = 600 K，根據<span class="kw">壓強定律 (p &prop; T)</span>，氣體壓強只會<span class="kw">增至 2 倍</span> <span class="past-ref">DSE 2018; CEE 2007</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<rect x="18" y="34" width="72" height="64" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+        '<text x="54" y="56" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">27°C</text>' +
+        '<text x="54" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">300 K</text>' +
+        '<text x="54" y="88" text-anchor="middle" font-size="9.5" fill="#334155">P₁ = P</text>' +
+        '<path d="M95,66 L126,66" stroke="#dc2626" stroke-width="2.5"/>' +
+        '<polygon points="126,61 135,66 126,71" fill="#dc2626"/>' +
+        '<text x="115" y="54" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">Heat (V const)</text>' +
+        '<rect x="140" y="34" width="72" height="64" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
+        '<text x="176" y="56" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">327°C</text>' +
+        '<text x="176" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">600 K</text>' +
+        '<text x="176" y="88" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">P₂ = 2P</text>' +
+        '<text x="115" y="120" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">Trap: Never divide °C! Use T in K</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't3',
+      year: 'DSE 2014; CEE 2000, 2009',
+      tag_en: 'Trap #2: Molecular KE vs PE During Phase Change',
+      tag_zh: '陷阱 #2：物態變化時的分子動能與分子勢能',
+      q_en: 'What if a block of ice is melting at 0°C while absorbing heat steadily? Does the average kinetic energy of its water molecules increase?',
+      a_en: '<span class="kw">No!</span> Because temperature stays constant at <span class="kw">0°C</span>, <span class="kw">average molecular kinetic energy</span> remains unchanged. The absorbed <span class="kw">latent heat of fusion</span> overcomes <span class="kw">intermolecular forces</span>, increasing <span class="kw">molecular potential energy</span> and total <span class="kw">internal energy</span> <span class="past-ref">DSE 2014; CEE 2000, 2009</span>.',
+      q_zh: '假設一塊 0°C 的冰正在穩定吸熱並熔解，其水分子的平均動能會否增加？',
+      a_zh: '<span class="kw">不會！</span>由於溫度保持在 <span class="kw">0°C 不變</span>，<span class="kw">平均分子動能</span>維持不變。吸收的<span class="kw">熔解潛熱</span>用於克服<span class="kw">分子間引力</span>，增加<span class="kw">分子勢能</span>及整體<span class="kw">內能</span> <span class="past-ref">DSE 2014; CEE 2000, 2009</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<rect x="20" y="32" width="60" height="56" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>' +
+        '<text x="50" y="58" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Ice 0°C</text>' +
+        '<text x="50" y="74" text-anchor="middle" font-size="8.5" fill="#0f172a">Solid Lattice</text>' +
+        '<path d="M84,60 L124,60" stroke="#d97706" stroke-width="2.5"/>' +
+        '<polygon points="124,55 133,60 124,65" fill="#d97706"/>' +
+        '<text x="108" y="49" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#b45309">+Q = ml_f</text>' +
+        '<rect x="138" y="32" width="70" height="56" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+        '<text x="173" y="58" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Water 0°C</text>' +
+        '<text x="173" y="74" text-anchor="middle" font-size="8.5" fill="#0f172a">Liquid</text>' +
+        '<text x="115" y="108" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#16a34a">Avg KE: Constant (0°C)</text>' +
+        '<text x="115" y="123" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">Molecular PE &amp; Internal U: ↑</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't4',
+      year: 'DSE 2024; CEE 2010',
+      tag_en: 'Trap #3: Keeping Cold Objects Cold (Radiation Reflection)',
+      tag_zh: '陷阱 #3：低溫物體保冷與紅外線輻射反射',
+      q_en: 'What if you wrap a cold 4°C water bottle in shiny aluminium foil in a 30°C room? Why does it stay cold longer than an unwrapped bottle?',
+      a_en: '<span class="kw">Shiny aluminium foil</span> is a <span class="kw">poor absorber</span> (and <span class="kw">good reflector</span>) of <span class="kw">infra-red radiation</span> from the warmer 30°C surroundings, reducing net heat gain by <span class="kw">radiation</span> <span class="past-ref">DSE 2024</span>.',
+      q_zh: '假設在 30°C 室溫下用光亮鋁箔包裹一瓶 4°C 冷水，為何它比無包裹的水瓶保持低溫更長時間？',
+      a_zh: '<span class="kw">光亮鋁箔</span>是<span class="kw">紅外線輻射的不良吸收體</span>（及<span class="kw">良好反射體</span>），能減少從較暖 30°C 周圍環境藉<span class="kw">輻射</span>吸收熱量 <span class="past-ref">DSE 2024</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<rect x="96" y="22" width="38" height="12" rx="3" fill="#0284c7"/>' +
+        '<rect x="84" y="34" width="62" height="74" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>' +
+        '<text x="115" y="68" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">4°C Water</text>' +
+        '<text x="115" y="83" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#334155">Shiny Foil</text>' +
+        '<path d="M22,50 L76,62 L26,78" fill="none" stroke="#dc2626" stroke-width="2"/>' +
+        '<polygon points="26,73 20,80 29,81" fill="#dc2626"/>' +
+        '<path d="M208,50 L154,62 L204,78" fill="none" stroke="#dc2626" stroke-width="2"/>' +
+        '<polygon points="204,73 210,80 201,81" fill="#dc2626"/>' +
+        '<text x="38" y="42" font-size="8" font-weight="bold" fill="#dc2626">30°C IR</text>' +
+        '<text x="192" y="42" text-anchor="end" font-size="8" font-weight="bold" fill="#dc2626">30°C IR</text>' +
+        '<text x="115" y="124" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0f172a">Poor Absorber / Good Reflector</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't5',
+      year: 'DSE 2026; CEE 2005',
+      tag_en: 'Trap #4: Connected Gas Bulbs (Conservation of Moles)',
+      tag_zh: '陷阱 #4：連通氣泡與摩爾數守恆',
+      q_en: 'What if two bulbs of volumes V (at 3p) and 2V (at p) are connected by a narrow valve at constant temperature T? What is the final common pressure?',
+      a_en: 'By <span class="kw">conservation of moles (n<sub>1</sub> + n<sub>2</sub> = n<sub>total</sub>)</span> at constant T: (3p)V + p(2V) = p<sub>f</sub>(V + 2V) &rArr; 5pV = 3p<sub>f</sub>V &rArr; <span class="kw">p<sub>f</sub> = (5/3)p</span> (NOT the simple average 2p!) <span class="past-ref">DSE 2026</span>.',
+      q_zh: '假設兩個體積分別為 V（壓強 3p）及 2V（壓強 p）的氣泡在恆溫 T 下由幼閥門連通，最終共同壓強是多少？',
+      a_zh: '根據恆溫下的<span class="kw">摩爾數守恆 (n<sub>1</sub> + n<sub>2</sub> = n<sub>total</sub>)</span>：(3p)V + p(2V) = p<sub>f</sub>(V + 2V) &rArr; 5pV = 3p<sub>f</sub>V &rArr; <span class="kw">p<sub>f</sub> = (5/3)p</span>（切勿直接取算術平均 2p！） <span class="past-ref">DSE 2026</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<circle cx="56" cy="64" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
+        '<text x="56" y="61" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">Vol: V</text>' +
+        '<text x="56" y="75" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">3p</text>' +
+        '<line x1="80" y1="64" x2="122" y2="64" stroke="#334155" stroke-width="3"/>' +
+        '<rect x="95" y="55" width="12" height="18" rx="2" fill="#f59e0b" stroke="#0f172a"/>' +
+        '<text x="101" y="49" text-anchor="middle" font-size="8" font-weight="bold" fill="#b45309">Valve</text>' +
+        '<circle cx="164" cy="64" r="36" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+        '<text x="164" y="61" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Vol: 2V</text>' +
+        '<text x="164" y="76" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">p</text>' +
+        '<text x="115" y="120" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0f172a">p₁V₁ + p₂V₂ = p_f(3V) → 5/3 p</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't3',
+      year: 'CEE 2007; DSE 2016',
+      tag_en: 'Trap #5: Boiling Water in a Paper Cup',
+      tag_zh: '陷阱 #5：紙杯盛水加熱而不燃燒',
+      q_en: 'What if you boil water inside a thin paper cup over a Bunsen flame? Why doesn\'t the paper burn even though the flame exceeds 500°C?',
+      a_en: 'Heat <span class="kw">conducts rapidly</span> through the <span class="kw">thin paper</span> into the water. While boiling, water stays at <span class="kw">constant temperature (100°C)</span> by absorbing <span class="kw">latent heat of vaporization</span>, keeping the paper below its <span class="kw">ignition temperature</span> <span class="past-ref">CEE 2007</span>.',
+      q_zh: '假設用薄紙杯盛水放在本生燈火焰上加熱至沸騰，為何火焰溫度超過 500°C 紙杯卻不會著火？',
+      a_zh: '熱量透過<span class="kw">薄紙壁迅速傳導</span>至水中；水在沸騰時吸收<span class="kw">汽化潛熱</span>並維持<span class="kw">100°C 恆溫</span>，使紙杯溫度低於其<span class="kw">燃點 (ignition temperature)</span> <span class="past-ref">CEE 2007</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<polygon points="74,26 156,26 146,84 84,84" fill="#e0f2fe" stroke="#b45309" stroke-width="2"/>' +
+        '<text x="115" y="54" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">Boiling Water</text>' +
+        '<text x="115" y="69" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">100°C</text>' +
+        '<path d="M102,112 Q115,86 128,112 Z" fill="#f97316"/>' +
+        '<path d="M108,112 Q115,95 122,112 Z" fill="#facc15"/>' +
+        '<text x="168" y="102" font-size="8.5" font-weight="bold" fill="#ea580c">Flame &gt;500°C</text>' +
+        '<text x="115" y="128" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0f172a">Paper stays &lt; Ignition Temp</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't1',
+      year: 'DSE 2023, 2026',
+      tag_en: 'Trap #6: Measuring Small Object Surface Temp (Heat Capacity & Contact)',
+      tag_zh: '陷阱 #6：測量小型物體表面溫度（熱容量與熱接觸）',
+      q_en: 'What if you press a large mercury-in-glass thermometer bulb against a small hot metal coin to measure its temperature? Why is the reading inaccurate?',
+      a_en: 'Two reasons: (1) <span class="kw">Poor thermal contact</span> between the round bulb and flat coin; (2) the bulb has a relatively large <span class="kw">heat capacity</span>, so it absorbs significant heat and <span class="kw">lowers the coin\'s temperature</span> before <span class="kw">thermal equilibrium</span> is reached (a <span class="kw">thermocouple</span> with tiny junction is much better) <span class="past-ref">DSE 2023, 2026</span>.',
+      q_zh: '假設用大型玻管水銀溫度計的玻璃泡緊貼一枚細小的熱金屬硬幣以量度其溫度，為何讀數會嚴重偏低？',
+      a_zh: '兩個原因：(1) 圓形玻璃泡與平面硬幣之間<span class="kw">熱接觸不良 (poor thermal contact)</span>；(2) 玻璃泡的<span class="kw">熱容量較大</span>，達致<span class="kw">熱平衡</span>前會吸走硬幣大量熱能，令硬幣降溫（改用接點極細的<span class="kw">熱電偶</span>準確得多） <span class="past-ref">DSE 2023, 2026</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<rect x="52" y="92" width="126" height="14" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>' +
+        '<text x="115" y="102" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">Small Hot Coin</text>' +
+        '<circle cx="115" cy="74" r="17" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>' +
+        '<rect x="110" y="20" width="10" height="39" fill="#e2e8f0" stroke="#64748b"/>' +
+        '<rect x="112" y="34" width="6" height="25" fill="#dc2626"/>' +
+        '<path d="M96,86 Q82,78 78,66 M134,86 Q148,78 152,66" fill="none" stroke="#ea580c" stroke-width="1.8"/>' +
+        '<text x="54" y="60" text-anchor="middle" font-size="8" font-weight="bold" fill="#ea580c">Heat drained</text>' +
+        '<text x="178" y="60" text-anchor="middle" font-size="8" font-weight="bold" fill="#ea580c">Air gap</text>' +
+        '<text x="115" y="124" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0f172a">Large Bulb Heat Capacity + Poor Contact</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't2',
+      year: 'DSE 2013, 2025; CEE 2004',
+      tag_en: 'Trap #7: Heat Capacity of Container / Stirrer in Calorimetry',
+      tag_zh: '陷阱 #7：量熱器容器與攪拌器的熱容量',
+      q_en: 'What if hot water is poured into a thick copper calorimeter cup (instead of an ideal insulated foam cup) containing cold water, and the student ignores the cup in m₁c₁ΔT₁ = m₂c₂ΔT₂?',
+      a_en: 'The <span class="kw">copper cup also absorbs heat</span> (C<sub>cup</sub>&Delta;T<sub>2</sub>) as its temperature rises with the cold water! Ignoring C<sub>cup</sub> underestimates the total heat gained, causing calculated c<sub>1</sub> to be <span class="kw">smaller than the true value</span> <span class="past-ref">DSE 2013, 2025</span>.',
+      q_zh: '假設將熱水倒入盛有冷水的厚銅製量熱器杯中（而非理想絕熱發泡膠杯），而學生在計算 m₁c₁ΔT₁ = m₂c₂ΔT₂ 時忽略了銅杯吸收的熱量，結果會如何？',
+      a_zh: '<span class="kw">銅杯亦會隨冷水升溫而吸收熱量</span> (C<sub>cup</sub>&Delta;T<sub>2</sub>)！忽略銅杯熱容量會低估冷端吸收的總熱量，令算出的熱水比熱容量 c<sub>1</sub> <span class="kw">小於真實值</span> <span class="past-ref">DSE 2013, 2025</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<path d="M62,36 L62,102 L168,102 L168,36" fill="none" stroke="#b45309" stroke-width="5"/>' +
+        '<rect x="65" y="54" width="100" height="45" fill="#bae6fd"/>' +
+        '<text x="115" y="74" text-anchor="middle" font-size="9" font-weight="bold" fill="#0369a1">Cold Water (m₂c₂ΔT)</text>' +
+        '<text x="115" y="90" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#b45309">+ Copper Cup (C_cup·ΔT)</text>' +
+        '<path d="M115,16 L115,48" stroke="#dc2626" stroke-width="2.5"/>' +
+        '<polygon points="111,46 115,53 119,46" fill="#dc2626"/>' +
+        '<text x="165" y="26" font-size="8.5" font-weight="bold" fill="#dc2626">Hot Q_lost</text>' +
+        '<text x="115" y="123" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0f172a">Q_lost = Q_water + Q_cup!</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't3',
+      year: 'DSE 2018; CEE 2005',
+      tag_en: 'Trap #8: 100°C Steam Burn vs 100°C Boiling Water Burn',
+      tag_zh: '陷阱 #8：100°C 水蒸氣與 100°C 沸水燙傷比較',
+      q_en: 'What if 10 g of 100°C steam condenses on skin and cools to 40°C, versus 10 g of 100°C boiling water cooling to 40°C? How much more heat does the steam release?',
+      a_en: '100°C steam first <span class="kw">condenses</span> into 100°C water, releasing an extra <span class="kw">latent heat of vaporization</span> Q = ml<sub>v</sub> = 0.01 &times; 2.26&times;10<sup>6</sup> = <span class="kw">22.6 kJ</span> (nearly 9&times; the 2.52 kJ released by cooling water alone!) <span class="past-ref">DSE 2018; CEE 2005</span>.',
+      q_zh: '假設 10 g 的 100°C 水蒸氣在皮膚凝結並冷卻至 40°C，相比 10 g 的 100°C 沸水冷卻至 40°C，水蒸氣額外釋放多少熱量？',
+      a_zh: '100°C 水蒸氣先<span class="kw">凝結</span>成 100°C 水，額外釋放龐大的<span class="kw">汽化潛熱</span> Q = ml<sub>v</sub> = 0.01 &times; 2.26&times;10<sup>6</sup> = <span class="kw">22.6 kJ</span>（幾乎是單純沸水降溫釋放 2.52 kJ 的 9 倍！） <span class="past-ref">DSE 2018; CEE 2005</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<rect x="18" y="34" width="54" height="36" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>' +
+        '<text x="45" y="50" text-anchor="middle" font-size="9" font-weight="bold" fill="#dc2626">Steam</text>' +
+        '<text x="45" y="63" text-anchor="middle" font-size="8.5" fill="#0f172a">100°C</text>' +
+        '<path d="M74,52 L100,52" stroke="#dc2626" stroke-width="2"/>' +
+        '<text x="87" y="44" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#dc2626">+22.6kJ</text>' +
+        '<rect x="102" y="34" width="52" height="36" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+        '<text x="128" y="50" text-anchor="middle" font-size="9" font-weight="bold" fill="#b45309">Water</text>' +
+        '<text x="128" y="63" text-anchor="middle" font-size="8.5" fill="#0f172a">100°C</text>' +
+        '<path d="M156,52 L176,52" stroke="#0284c7" stroke-width="2"/>' +
+        '<text x="166" y="44" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#0284c7">+2.5kJ</text>' +
+        '<rect x="178" y="34" width="38" height="36" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>' +
+        '<text x="197" y="50" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">Skin</text>' +
+        '<text x="197" y="63" text-anchor="middle" font-size="8.5" fill="#0f172a">40°C</text>' +
+        '<text x="115" y="96" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">Step 1: Condense (ml_v = 22.6 kJ)</text>' +
+        '<text x="115" y="114" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">Step 2: Cool (mcΔT = 2.52 kJ)</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't3',
+      year: 'DSE 2012, 2021',
+      tag_en: 'Trap #9: Ice-Water Mixture Over-Calculation Trap',
+      tag_zh: '陷阱 #9：冰水混合物「直接代公式」陷阱',
+      q_en: 'What if 100 g of 0°C ice is mixed with 200 g of 20°C water, and a student blindly solves 0.1(334000) + 0.1(4200)(T_f - 0) = 0.2(4200)(20 - T_f) and gets T_f = −13.2°C?',
+      a_en: 'A negative T<sub>f</sub> proves the warm water <span class="kw">does NOT have enough energy</span> (only 16.8 kJ) to melt all 100 g of ice (needs 33.4 kJ)! Only 50.3 g melts, and the true <span class="kw">final temperature is 0°C</span> with unmelted ice remaining <span class="past-ref">DSE 2012, 2021</span>.',
+      q_zh: '假設將 100 g 的 0°C 冰加入 200 g 的 20°C 水中，學生直接列式 0.1(334000) + 0.1(4200)(T_f − 0) = 0.2(4200)(20 − T_f) 並算出 T_f = −13.2°C，錯在哪裡？',
+      a_zh: '算出負數溫度證明溫水降至 0°C 釋放的能量（僅 16.8 kJ）<span class="kw">不足以熔解全部 100 g 冰</span>（需 33.4 kJ）！實際只有 50.3 g 冰熔解，<span class="kw">最終熱平衡溫度為 0°C</span> 且仍有冰塊剩餘 <span class="past-ref">DSE 2012, 2021</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<rect x="20" y="28" width="84" height="58" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>' +
+        '<text x="62" y="48" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">Ice Needs:</text>' +
+        '<text x="62" y="66" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">33.4 kJ</text>' +
+        '<text x="62" y="80" text-anchor="middle" font-size="8" fill="#475569">(100 g × l_f)</text>' +
+        '<rect x="126" y="28" width="84" height="58" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>' +
+        '<text x="168" y="48" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">Water Gives:</text>' +
+        '<text x="168" y="66" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">16.8 kJ</text>' +
+        '<text x="168" y="80" text-anchor="middle" font-size="8" fill="#475569">(20°C → 0°C)</text>' +
+        '<text x="115" y="106" text-anchor="middle" font-size="9" font-weight="bold" fill="#dc2626">16.8 kJ &lt; 33.4 kJ → Partial Melt!</text>' +
+        '<text x="115" y="123" text-anchor="middle" font-size="9" font-weight="bold" fill="#16a34a">True T_f = 0°C (49.7 g ice left)</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't4',
+      year: 'DSE 2017; CEE 2004',
+      tag_en: 'Trap #10: Greenhouse Effect Wavelength Shift',
+      tag_zh: '陷阱 #10：溫室效應的輻射波長差異',
+      q_en: 'What if a student claims a glass greenhouse stays warm because "glass traps infra-red radiation from the Sun"? Why is that statement inaccurate?',
+      a_en: 'High-temperature sunlight consists mainly of visible light and <span class="kw">short-wavelength infra-red radiation</span> which <span class="kw">passes easily through glass</span>. Warm soil inside emits <span class="kw">long-wavelength infra-red radiation</span>, which is <span class="kw">absorbed/trapped by glass</span> <span class="past-ref">DSE 2017</span>.',
+      q_zh: '假設學生答「玻璃溫室能保暖是因為玻璃困住了太陽射來的紅外線」，為何這個說法不準確？',
+      a_zh: '高溫太陽發出的主要是可見光及<span class="kw">短波長紅外線</span>，能<span class="kw">輕易穿透玻璃</span>進入溫室；溫室內較低溫泥土發出的則是<span class="kw">長波長紅外線</span>，<span class="kw">無法穿透玻璃</span>而被困在室內 <span class="past-ref">DSE 2017</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<polygon points="40,56 115,24 190,56" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+        '<rect x="52" y="56" width="126" height="52" fill="#f0fdf4" stroke="#0284c7" stroke-width="2"/>' +
+        '<rect x="52" y="96" width="126" height="12" fill="#92400e"/>' +
+        '<path d="M24,18 L92,94" stroke="#f59e0b" stroke-width="2.2"/>' +
+        '<polygon points="88,94 95,97 93,89" fill="#f59e0b"/>' +
+        '<text x="38" y="34" font-size="8" font-weight="bold" fill="#d97706">Short-λ IR</text>' +
+        '<path d="M136,94 Q131,82 136,70 Q141,58 136,48" fill="none" stroke="#dc2626" stroke-width="2"/>' +
+        '<line x1="126" y1="46" x2="148" y2="46" stroke="#dc2626" stroke-width="2.5"/>' +
+        '<text x="172" y="76" text-anchor="middle" font-size="8" font-weight="bold" fill="#dc2626">Long-λ IR</text>' +
+        '<text x="172" y="87" text-anchor="middle" font-size="8" font-weight="bold" fill="#dc2626">Trapped!</text>' +
+        '<text x="115" y="124" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0f172a">Short-λ enters; Long-λ trapped by glass</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't5',
+      year: 'DSE 2015, 2021, 2025; CEE 2011',
+      tag_en: 'Trap #11: He vs O₂ Average KE vs RMS Speed at Same T',
+      tag_zh: '陷阱 #11：同溫下氦氣與氧氣的平均動能及方均根速率',
+      q_en: 'What if Container A holds Helium (M = 4 g/mol) and Container B holds Oxygen (M = 32 g/mol) at the exact same temperature 300 K? Compare their average molecular KE and c_rms.',
+      a_en: 'Since <span class="kw">E<sub>k,avg</sub> = &frac32;kT</span> depends ONLY on absolute temperature T, both gases have the <span class="kw">exact same average molecular kinetic energy</span>! However, since c<sub>rms</sub> = &radic;(3RT/M), lighter He has <span class="kw">&radic;(32/4) = &radic;8 &approx; 2.83&times; the c<sub>rms</sub></span> of O<sub>2</sub> <span class="past-ref">DSE 2015, 2025</span>.',
+      q_zh: '假設容器 A 盛有氦氣 (M = 4 g/mol)，容器 B 盛有氧氣 (M = 32 g/mol)，兩者溫度同為 300 K。比較兩者的平均分子動能及方均根速率 c_rms。',
+      a_zh: '由於 <span class="kw">E<sub>k,avg</sub> = &frac32;kT</span> 僅取決於絕對溫度 T，兩種氣體具有<span class="kw">完全相同的平均分子動能</span>！但根據 c<sub>rms</sub> = &radic;(3RT/M)，較輕的氦氣之<span class="kw">方均根速率為氧氣的 &radic;(32/4) = &radic;8 &approx; 2.83 倍</span> <span class="past-ref">DSE 2015, 2025</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<rect x="20" y="28" width="84" height="68" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>' +
+        '<text x="62" y="46" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0369a1">He (M = 4)</text>' +
+        '<circle cx="48" cy="64" r="3.5" fill="#dc2626"/>' +
+        '<path d="M53,64 L88,64" stroke="#dc2626" stroke-width="2.2"/>' +
+        '<polygon points="88,60 95,64 88,68" fill="#dc2626"/>' +
+        '<text x="62" y="86" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">c_rms = √8 v</text>' +
+        '<rect x="126" y="28" width="84" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+        '<text x="168" y="46" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b45309">O₂ (M = 32)</text>' +
+        '<circle cx="152" cy="64" r="6" fill="#0284c7"/>' +
+        '<path d="M160,64 L174,64" stroke="#0284c7" stroke-width="2.2"/>' +
+        '<polygon points="174,60 181,64 174,68" fill="#0284c7"/>' +
+        '<text x="168" y="86" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0369a1">c_rms = v</text>' +
+        '<text x="115" y="114" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#16a34a">Same T = 300 K → Same Avg KE (3/2 kT)</text>' +
+        '<text x="115" y="128" text-anchor="middle" font-size="8" fill="#475569">Lighter gas moves faster (c_rms ∝ 1/√M)</text>' +
+        '</svg>'
+    },
+    {
+      topic: 't5',
+      year: 'DSE 2024; CEE 2008',
+      tag_en: 'Trap #12: Ideal Gas Speed Distribution vs Identical Speeds',
+      tag_zh: '陷阱 #12：理想氣體分子速率分佈（非全部相同速率）',
+      q_en: 'What if a multiple-choice statement claims: "In an ideal gas at uniform temperature T, all gas molecules move at the exact same speed c_rms"? Is this true?',
+      a_en: '<span class="kw">False!</span> Gas molecules undergo frequent <span class="kw">random elastic collisions</span> with one another and the walls, continuously exchanging kinetic energy so they possess a <span class="kw">wide distribution of speeds</span> (Maxwell-Boltzmann distribution); c<sub>rms</sub> is only a statistical average <span class="past-ref">DSE 2024</span>.',
+      q_zh: '假設多項選擇題陳述：「在均勻溫度 T 的理想氣體中，所有氣體分子均以完全相同的速率 c_rms 運動」，這句話是否正確？',
+      a_zh: '<span class="kw">錯誤！</span>氣體分子之間及與器壁不斷發生<span class="kw">無規彈性碰撞</span>並交換動能，因此分子具有<span class="kw">不同的速率分佈</span>（麥克斯韋—玻爾茲曼分佈），c<sub>rms</sub> 只是統計平均值 <span class="past-ref">DSE 2024</span>。',
+      svg: '<svg viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="4" y="4" width="222" height="132" rx="8" fill="#ffffff" stroke="#cbd5e1"/>' +
+        '<line x1="30" y1="18" x2="30" y2="104" stroke="#334155" stroke-width="1.5"/>' +
+        '<line x1="30" y1="104" x2="208" y2="104" stroke="#334155" stroke-width="1.5"/>' +
+        '<text x="14" y="24" font-size="8.5" font-weight="bold" fill="#0f172a">N</text>' +
+        '<text x="186" y="117" font-size="8.5" font-weight="bold" fill="#0f172a">Speed v</text>' +
+        '<path d="M30,104 Q68,20 104,54 T202,102" fill="none" stroke="#0284c7" stroke-width="2.4"/>' +
+        '<line x1="102" y1="30" x2="102" y2="104" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>' +
+        '<text x="116" y="38" font-size="8.5" font-weight="bold" fill="#dc2626">c_rms (Average)</text>' +
+        '<text x="115" y="128" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0f172a">Wide Speed Distribution (NOT identical!)</text>' +
+        '</svg>'
+    }
+  ];
+
+  function getFilteredDrills() {
+    if (currentFilter === 'all') return drills;
+    return drills.filter(function(d) { return d.topic === currentFilter; });
+  }
+
+  function renderDrill() {
+    const list = getFilteredDrills();
+    if (drillIdx >= list.length) drillIdx = 0;
+    const item = list[drillIdx];
+    const qTxt = lang === 'en' ? item.q_en : item.q_zh;
+    const aTxt = lang === 'en' ? item.a_en : item.a_zh;
+    const tagTxt = lang === 'en' ? item.tag_en : item.tag_zh;
+
+    document.getElementById('drill_counter').textContent =
+      (lang === 'en' ? 'Question ' : '第 ') + (drillIdx + 1) + ' / ' + list.length + (lang === 'en' ? '' : ' 題');
+    document.getElementById('drill_meta_tag').innerHTML =
+      '<span style="font-weight:700; color:#0369a1; font-size:0.9rem;">' + tagTxt + '</span> ' +
+      '<span class="past-ref">' + item.year + '</span>';
+    document.getElementById('drill_q').innerHTML = 'What-If: ' + qTxt + ' <button type="button" class="btn-lang-mini" onclick="window.switchLanguage()" title="Switch Chi / Eng">Chi / Eng</button>';
+    document.getElementById('drill_svg_wrap').innerHTML = item.svg;
+    const ans = document.getElementById('drill_a');
+    ans.style.display = 'none';
+    ans.innerHTML = aTxt;
+  }
+
+  function renderAllTrapsList() {
+    const grid = document.getElementById('all_traps_grid');
+    const list = getFilteredDrills();
+    const t = i18n[lang];
+    let html = '';
+    list.forEach(function(item, idx) {
+      const qTxt = lang === 'en' ? item.q_en : item.q_zh;
+      const aTxt = lang === 'en' ? item.a_en : item.a_zh;
+      const tagTxt = lang === 'en' ? item.tag_en : item.tag_zh;
+      const ansId = 'all_trap_ans_' + idx;
+      const btnId = 'all_trap_btn_' + idx;
+      html += '<div class="trap-item-card">' +
+        '<div class="trap-item-body">' +
+          '<div style="margin-bottom:0.35rem;"><span style="font-weight:700;color:#0369a1;font-size:0.88rem;">' + tagTxt + '</span> <span class="past-ref">' + item.year + '</span></div>' +
+          '<p style="font-weight:600;margin:0 0 0.55rem 0;font-size:0.96rem;">' + (idx + 1) + '. ' + qTxt + ' <button type="button" class="btn-lang-mini" onclick="window.switchLanguage()" title="Switch Chi / Eng">Chi / Eng</button></p>' +
+          '<button type="button" class="btn-mini" id="' + btnId + '">' + t.btn_show_ans + '</button>' +
+          '<div class="wi-q-ans" id="' + ansId + '">' + aTxt + '</div>' +
+        '</div>' +
+        '<div class="trap-item-svg">' + item.svg + '</div>' +
+      '</div>';
+    });
+    grid.innerHTML = html;
+
+    list.forEach(function(_, idx) {
+      const btn = document.getElementById('all_trap_btn_' + idx);
+      const ans = document.getElementById('all_trap_ans_' + idx);
+      if (btn && ans) {
+        btn.addEventListener('click', function() {
+          const isHidden = ans.style.display === '' || ans.style.display === 'none';
+          ans.style.display = isHidden ? 'block' : 'none';
+          btn.textContent = isHidden ? i18n[lang].btn_hide_ans : i18n[lang].btn_show_ans;
+        });
+      }
+    });
+  }
+
+  function init() {
+    function switchLanguage() {
+      lang = (lang === 'en') ? 'zh' : 'en';
+      applyStaticLang();
+      updateT1(); updateT2(); updateT3(); updateT4(); updateT5();
+      renderAllExtraWhatIfs();
+      const wasShown = document.getElementById('drill_a').style.display === 'block';
+      renderDrill();
+      if (wasShown) document.getElementById('drill_a').style.display = 'block';
+      const allGrid = document.getElementById('all_traps_grid');
+      const openStates = [];
+      allGrid.querySelectorAll('.wi-q-ans').forEach(function(el) {
+        openStates.push(el.style.display === 'block');
+      });
+      renderAllTrapsList();
+      allGrid.querySelectorAll('.wi-q-ans').forEach(function(el, i) {
+        if (openStates[i]) {
+          el.style.display = 'block';
+          const btn = document.getElementById('all_trap_btn_' + i);
+          if (btn) btn.textContent = i18n[lang].btn_hide_ans;
+        }
+      });
+    }
+    window.switchLanguage = switchLanguage;
+
+    document.getElementById('lang_toggle_btn').addEventListener('click', switchLanguage);
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.topic-panel').forEach(function(p) { p.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.getElementById(target).classList.add('active');
+        btn.classList.add('active');
+      });
+    });
+
+    ['t1_type', 't1_x0', 't1_x100', 't1_x'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateT1);
+      document.getElementById(id).addEventListener('change', updateT1);
+    });
+    ['t2_m1', 't2_c1', 't2_T1', 't2_m2', 't2_loss'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateT2);
+    });
+    ['t3_mice', 't3_mw', 't3_Tw'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateT3);
+    });
+    ['t4_lid', 't4_surf', 't4_wall'].forEach(function(id) {
+      document.getElementById(id).addEventListener('change', updateT4);
+    });
+    ['t5_gas', 't5_n', 't5_T', 't5_V'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateT5);
+      document.getElementById(id).addEventListener('change', updateT5);
+    });
+
+    document.getElementById('drill_topic_filter').addEventListener('change', function(e) {
+      currentFilter = e.target.value;
+      drillIdx = 0;
+      renderDrill();
+      renderAllTrapsList();
+    });
+
+    document.getElementById('drill_btn_prev').addEventListener('click', function() {
+      const list = getFilteredDrills();
+      drillIdx = (drillIdx - 1 + list.length) % list.length;
+      renderDrill();
+    });
+    document.getElementById('drill_btn_show').addEventListener('click', function() {
+      document.getElementById('drill_a').style.display = 'block';
+    });
+    document.getElementById('drill_btn_next').addEventListener('click', function() {
+      const list = getFilteredDrills();
+      drillIdx = (drillIdx + 1) % list.length;
+      renderDrill();
+    });
+    document.getElementById('drill_btn_toggle_all').addEventListener('click', function() {
+      const grid = document.getElementById('all_traps_grid');
+      const isOpen = grid.classList.toggle('open');
+      this.innerHTML = isOpen ? i18n[lang].drill_btn_all_close : i18n[lang].drill_btn_all_open;
+    });
+
+    applyStaticLang();
+    updateT1(); updateT2(); updateT3(); updateT4(); updateT5();
+    renderAllExtraWhatIfs();
+    renderDrill();
+    renderAllTrapsList();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
